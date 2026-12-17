@@ -49,7 +49,7 @@ export function toChatSession(document: MongoSessionDocument): ChatSession {
     entries: document.entries as SessionEntry[],
     workspaceId: document.workspaceId,
     ...isoCreatedAt(document.createdAt),
-    ...(document.title !== undefined ? {title: document.title} : {}),
+    ...(typeof document.title === 'string' ? {title: document.title} : {}),
   };
 }
 
@@ -66,7 +66,7 @@ export function toSessionSummary(document: MongoSessionDocument): SessionSummary
     createdAt: document.createdAt,
     updatedAt: document.updatedAt,
     entryCount: document.entryCount ?? 0,
-    ...(document.title !== undefined ? {title: document.title} : {}),
+    ...(typeof document.title === 'string' ? {title: document.title} : {}),
   };
 }
 

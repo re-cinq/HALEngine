@@ -140,7 +140,12 @@ export class MongoSessionStore implements SessionStore {
     const collection = await this.collection();
     await collection.updateOne({_id: sessionId}, {$set: {title}}, {upsert: false});
     const cached = this.cache.get(sessionId);
-    if (cached !== undefined) cached.session.title = title;
+    if (cached === undefined) return;
+    if (this.hasAged(cached)) {
+      this.cache.delete(sessionId);
+      return;
+    }
+    cached.session.title = title;
   }
 
   // After an erasure the REST router's own Map still answers GET requests; its next message writes nothing here.

@@ -385,4 +385,38 @@ describe('the MongoDB store conversation list', () => {
 
     await expect(store.listFor('u1')).rejects.toThrow('database unreachable');
   });
+
+  it('returns both the stored title and the opening-question preview when a titled conversation is listed with preview on', async () => {
+    const at = new Date(START);
+    const store = new MongoSessionStore({collection: collectionFor(), now: () => at});
+    const session = await store.create('s1', 'u1');
+    session.entries.push({role: 'user', content: '  How   do I cancel?  ', timestamp: at.toISOString()});
+    await store.save(session);
+    await store.setTitle('s1', 'Cancel subscription');
+
+    expect({
+      labelled: await store.listFor('u1', {preview: true}),
+      plain: await store.listFor('u1'),
+    }).toEqual({
+      labelled: [
+        {
+          sessionId: 's1',
+          createdAt: at,
+          updatedAt: at,
+          entryCount: 1,
+          title: 'Cancel subscription',
+          preview: 'How do I cancel?',
+        },
+      ],
+      plain: [
+        {
+          sessionId: 's1',
+          createdAt: at,
+          updatedAt: at,
+          entryCount: 1,
+          title: 'Cancel subscription',
+        },
+      ],
+    });
+  });
 });
