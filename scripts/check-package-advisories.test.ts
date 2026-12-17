@@ -150,9 +150,13 @@ describe('check-package-advisories on what a repository has published', () => {
   it('fails on a critical advisory that covers a package only the build uses, labelling it build only', () => {
     const vite = {name: 'vite', version: '8.3.5', repository: 'vitejs/vite', dev: true};
 
-    expect(checked([vite], {'vitejs/vite': {body: published('published-vitejs-vite')}}).stderr[0]).toBe(
-      'check-package-advisories: critical: vite 8.3.5 in package-lock.json, build only - GHSA-p4f5-76q4-ffq7, published 2026-11-10 in vitejs/vite, fixed in 8.3.7: https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7'
-    );
+    const {status, stderr} = checked([vite], {'vitejs/vite': {body: published('published-vitejs-vite')}});
+
+    expect({status, first: stderr[0]}).toEqual({
+      status: 1,
+      first:
+        'check-package-advisories: critical: vite 8.3.5 in package-lock.json, build only - GHSA-p4f5-76q4-ffq7, published 2026-11-10 in vitejs/vite, fixed in 8.3.7: https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7',
+    });
   });
 
   it('lists an advisory rated low on standard output without failing, and counts what it listed', () => {
@@ -222,13 +226,20 @@ describe('check-package-advisories on what a repository has published', () => {
     expect(checked([{name: 'widget', version: '1.0.0', repository: 'acme/widget'}], answers).status).toBe(0);
   });
 
-  it('fails on an advisory rated high whose range it cannot read, quoting the range', () => {
-    const answers = {
-      'acme/widget': {body: [advisory('GHSA-aaaa-aaaa-aaaa', 'high', [affects('npm', 'widget', 'all versions')])]},
-    };
+  it('fails on an advisory rated high or critical whose range it cannot read, quoting the range', () => {
+    const outcomes = ['high', 'critical'].map(severity => {
+      const answers = {
+        'acme/widget': {body: [advisory('GHSA-aaaa-aaaa-aaaa', severity, [affects('npm', 'widget', 'all versions')])]},
+      };
+      const {status, stderr} = checked([{name: 'widget', version: '1.0.0', repository: 'acme/widget'}], answers);
+      return {status, first: stderr[0]};
+    });
 
-    expect(checked([{name: 'widget', version: '1.0.0', repository: 'acme/widget'}], answers).stderr[0]).toBe(
-      'check-package-advisories: high: widget 1.0.0 in package-lock.json, shipped - GHSA-aaaa-aaaa-aaaa, published 2026-12-15 in acme/widget, names a range this check cannot read, "all versions": https://github.com/acme/widget/security/advisories/GHSA-aaaa-aaaa-aaaa'
+    expect(outcomes).toEqual(
+      ['high', 'critical'].map(severity => ({
+        status: 1,
+        first: `check-package-advisories: ${severity}: widget 1.0.0 in package-lock.json, shipped - GHSA-aaaa-aaaa-aaaa, published 2026-12-15 in acme/widget, names a range this check cannot read, "all versions": https://github.com/acme/widget/security/advisories/GHSA-aaaa-aaaa-aaaa`,
+      }))
     );
   });
 
@@ -289,13 +300,21 @@ describe('check-package-advisories on what GitHub answers', () => {
       {'websockets/ws': {unreachable: 'getaddrinfo ENOTFOUND api.github.com'}},
     ];
 
-    expect(answers.map(answer => checked([WS], answer).stderr[0])).toEqual(
+    const outcomes = answers.map(answer => {
+      const {status, stderr} = checked([WS], answer);
+      return {status, first: stderr[0]};
+    });
+
+    expect(outcomes).toEqual(
       [
         'api.github.com answered 403 for the advisories of websockets/ws',
         'api.github.com answered 404 for the advisories of websockets/ws',
         'the advisories of websockets/ws are not a list',
         'fetch failed: getaddrinfo ENOTFOUND api.github.com',
-      ].map(reason => `check-package-advisories: websockets/ws: GitHub could not answer for its advisories: ${reason}.`)
+      ].map(reason => ({
+        status: 1,
+        first: `check-package-advisories: websockets/ws: GitHub could not answer for its advisories: ${reason}.`,
+      }))
     );
   });
 
@@ -353,9 +372,13 @@ describe('check-package-advisories on the lockfiles it reads', () => {
   });
 
   it('fails on a package the lockfile names that npm ci did not install', () => {
-    expect(checked([{...WS, absent: true}], {}).stderr[0]).toBe(
-      'check-package-advisories: package-lock.json: node_modules/ws is in the lockfile but not installed; run npm ci first.'
-    );
+    const {status, stderr} = checked([{...WS, absent: true}], {});
+
+    expect({status, first: stderr[0]}).toEqual({
+      status: 1,
+      first:
+        'check-package-advisories: package-lock.json: node_modules/ws is in the lockfile but not installed; run npm ci first.',
+    });
   });
 
   it('counts an optional package that is not installed, and passes over workspace links, without failing', () => {
@@ -439,13 +462,24 @@ describe('check-package-advisories on the repository field', () => {
 describe('check-package-advisories in the build-chain job', () => {
   it("runs npm run check:package-advisories in build-chain on the Monday schedule and on runs by hand only, with the workflow's token and nothing else", () => {
     const ci = parse(readFileSync(join(process.cwd(), '.github', 'workflows', 'ci.yml'), 'utf8')) as {
+      on: {schedule: {cron: string}[]};
       jobs: Record<string, {steps: {if?: string; env?: Record<string, string>; run?: string}[]}>;
+    };
+    const {scripts} = JSON.parse(readFileSync(join(process.cwd(), 'package.json'), 'utf8')) as {
+      scripts: Record<string, string>;
     };
     const {steps} = ci.jobs['build-chain'];
     const step = steps.find(({run: command}) => command === 'npm run check:package-advisories');
 
-    expect(step).toMatchObject({
-      if: "github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'",
+    expect({
+      script: scripts['check:package-advisories'],
+      schedule: ci.on.schedule,
+      condition: step?.if,
+      env: step?.env,
+    }).toEqual({
+      script: 'node scripts/check-package-advisories.mjs',
+      schedule: [{cron: '0 7 * * 1'}],
+      condition: "github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'",
       env: {GITHUB_TOKEN: '${{ github.token }}'},
     });
   });
