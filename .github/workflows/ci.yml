@@ -181,6 +181,15 @@ jobs:
       - name: Action pins
         run: npm run check:action-pins
 
+      # What each package's own repository has published, which npm audit cannot see until
+      # GitHub reviews it. Monday's run and a run by hand only: a maintainer publishes when
+      # they choose, not when a pull request opens. The token goes to api.github.com alone.
+      - name: Each package's own advisories (high and above)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npm run check:package-advisories
+
   # devDependencies pins driver 7, so every other job tests 7 alone; this one
   # keeps 6, the other half of the peer range, tested.
   mongo-driver-6:

@@ -1,0 +1,121 @@
+[
+  {
+    "cve_id": null,
+    "ghsa_id": "GHSA-w7p6-25gg-jppr",
+    "html_url": "https://github.com/websockets/ws/security/advisories/GHSA-w7p6-25gg-jppr",
+    "published_at": "2026-12-09T21:21:10Z",
+    "severity": "high",
+    "state": "published",
+    "summary": "DoS via uncaught TypeError when parsing WebSocket frames",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "ws"},
+        "patched_versions": "5.2.9, 6.2.8, 7.5.15, 8.23.2",
+        "vulnerable_version_range": "\u003e= 5.0.0 \u003c 5.2.9, \u003e= 6.0.0 \u003c 6.2.8, \u003e= 7.0.0 \u003c 7.5.15, \u003e= 8.0.0 \u003c 8.23.2"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": null,
+    "ghsa_id": "GHSA-rx28-c24h-x234",
+    "html_url": "https://github.com/websockets/ws/security/advisories/GHSA-rx28-c24h-x234",
+    "published_at": "2026-12-09T21:20:24Z",
+    "severity": "high",
+    "state": "published",
+    "summary": "Memory exhaustion DoS via retained backing buffers",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "ws"},
+        "patched_versions": "5.2.9, 6.2.8, 7.5.15, 8.23.2",
+        "vulnerable_version_range": "\u003c 5.2.9, \u003e= 6.0.0 \u003c 6.2.8, \u003e= 7.0.0 \u003c 7.5.15, \u003e= 8.0.0 \u003c 8.23.2"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2026-140009",
+    "ghsa_id": "GHSA-37g9-w4hg-h9qr",
+    "html_url": "https://github.com/websockets/ws/security/advisories/GHSA-37g9-w4hg-h9qr",
+    "published_at": "2026-11-12T21:51:58Z",
+    "severity": "high",
+    "state": "published",
+    "summary": "Memory exhaustion DoS via unbounded automatic pong responses",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "ws"},
+        "patched_versions": "5.2.8, 6.2.7, 7.5.14, 8.23.0",
+        "vulnerable_version_range": "\u003c 5.2.8, \u003e= 6.0.0 \u003c 6.2.7, \u003e= 7.0.0 \u003c 7.5.14, \u003e= 8.0.0 \u003c 8.23.0"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2026-48779",
+    "ghsa_id": "GHSA-96hv-2xvq-fx4p",
+    "html_url": "https://github.com/websockets/ws/security/advisories/GHSA-96hv-2xvq-fx4p",
+    "published_at": "2026-05-22T18:05:36Z",
+    "severity": "high",
+    "state": "published",
+    "summary": "Memory exhaustion DoS from tiny fragments and data chunks",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "ws"},
+        "patched_versions": "5.2.5, 6.2.4, 7.5.11, 8.21.0",
+        "vulnerable_version_range": "\u003e= 1.1.0 \u003c 5.2.5, \u003e= 6.0.0 \u003c 6.2.4, \u003e= 7.0.0 \u003c 7.5.11, \u003e= 8.0.0 \u003c 8.21.0"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2026-45736",
+    "ghsa_id": "GHSA-58qx-3vcg-4xpx",
+    "html_url": "https://github.com/websockets/ws/security/advisories/GHSA-58qx-3vcg-4xpx",
+    "published_at": "2026-05-12T17:22:10Z",
+    "severity": "medium",
+    "state": "published",
+    "summary": "Uninitialized memory disclosure",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "ws"},
+        "patched_versions": "8.20.1",
+        "vulnerable_version_range": "\u003e= 8.0.0 \u003c 8.20.1"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2024-37890",
+    "ghsa_id": "GHSA-3h5v-q93c-6h6q",
+    "html_url": "https://github.com/websockets/ws/security/advisories/GHSA-3h5v-q93c-6h6q",
+    "published_at": "2024-06-16T16:28:36Z",
+    "severity": "high",
+    "state": "published",
+    "summary": "DoS when handling a request with many HTTP headers",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "ws"},
+        "patched_versions": "5.2.4, 6.2.3, 7.5.10, 8.17.1",
+        "vulnerable_version_range": "\u003e= 2.1.0 \u003c 5.2.4, \u003e= 6.0.0 \u003c 6.2.3, \u003e= 7.0.0 \u003c 7.5.10, \u003e= 8.0.0 \u003c 8.17.1"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2021-32640",
+    "ghsa_id": "GHSA-6fc8-4gx4-v693",
+    "html_url": "https://github.com/websockets/ws/security/advisories/GHSA-6fc8-4gx4-v693",
+    "published_at": "2021-05-25T17:57:57Z",
+    "severity": "medium",
+    "state": "published",
+    "summary": "ReDoS in Sec-Websocket-Protocol header",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "ws"},
+        "patched_versions": "5.2.3, 6.2.2, 7.4.6",
+        "vulnerable_version_range": "\u003e= 5.0.0 \u003c 5.2.3, \u003e= 6.0.0 \u003c 6.2.2, \u003e= 7.0.0 \u003c 7.4.6 "
+      }
+    ],
+    "withdrawn_at": null
+  }
+]
