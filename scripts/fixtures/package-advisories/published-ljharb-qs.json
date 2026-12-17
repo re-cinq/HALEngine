@@ -1,0 +1,301 @@
+[
+  {
+    "cve_id": "CVE-2026-110910",
+    "ghsa_id": "GHSA-w4cr-vjpx-p82q",
+    "html_url": "https://github.com/ljharb/qs/security/advisories/GHSA-w4cr-vjpx-p82q",
+    "published_at": "2026-10-27T06:42:27Z",
+    "severity": "low",
+    "state": "published",
+    "summary": "qs.stringify with allowEmptyArrays does not encode the keys of empty arrays, allowing query string parameter injection",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.12.6",
+        "vulnerable_version_range": "\u003e= 6.12.0, \u003c 6.12.6"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.13.4",
+        "vulnerable_version_range": "\u003e= 6.13.0, \u003c 6.13.4"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.14.3",
+        "vulnerable_version_range": "\u003e= 6.14.0, \u003c 6.14.3"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.15.4",
+        "vulnerable_version_range": "\u003e= 6.15.0, \u003c 6.15.4"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.16.2",
+        "vulnerable_version_range": "\u003e= 6.16.0, \u003c 6.16.2"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2026-110816",
+    "ghsa_id": "GHSA-6pq8-jhm2-2vcw",
+    "html_url": "https://github.com/ljharb/qs/security/advisories/GHSA-6pq8-jhm2-2vcw",
+    "published_at": "2026-10-14T22:05:06Z",
+    "severity": "medium",
+    "state": "published",
+    "summary": "qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.10.8",
+        "vulnerable_version_range": "\u003e= 6.7.0, \u003c 6.10.8"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.11.5",
+        "vulnerable_version_range": "\u003e= 6.11.0, \u003c 6.11.5"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.12.7",
+        "vulnerable_version_range": "\u003e= 6.12.0, \u003c 6.12.7"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.13.5",
+        "vulnerable_version_range": "\u003e= 6.13.0, \u003c 6.13.5"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.14.4",
+        "vulnerable_version_range": "\u003e= 6.14.0, \u003c 6.14.4"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.15.5",
+        "vulnerable_version_range": "\u003e= 6.15.0, \u003c 6.15.5"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.16.1",
+        "vulnerable_version_range": "\u003e= 6.16.0, \u003c 6.16.1"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2026-82562",
+    "ghsa_id": "GHSA-x5fp-wj9c-mxmx",
+    "html_url": "https://github.com/ljharb/qs/security/advisories/GHSA-x5fp-wj9c-mxmx",
+    "published_at": "2026-08-29T23:53:37Z",
+    "severity": "low",
+    "state": "published",
+    "summary": "qs array-limit bypass via bracket-key comma parsing",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.14.4",
+        "vulnerable_version_range": "\u003e= 6.14.2, \u003c 6.14.4"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.15.5",
+        "vulnerable_version_range": "\u003e= 6.15.0, \u003c 6.15.5"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2026-82417",
+    "ghsa_id": "GHSA-4mjr-xmp4-gh2g",
+    "html_url": "https://github.com/ljharb/qs/security/advisories/GHSA-4mjr-xmp4-gh2g",
+    "published_at": "2026-08-29T23:50:40Z",
+    "severity": "medium",
+    "state": "published",
+    "summary": "Denial of Service via Attacker Controlled isBuffer",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.2.7",
+        "vulnerable_version_range": "\u003e= 2.2.5, \u003c 6.2.7"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.3.6",
+        "vulnerable_version_range": "\u003e= 6.3.0, \u003c 6.3.6"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.4.4",
+        "vulnerable_version_range": "\u003e= 6.4.0, \u003c 6.4.4"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.5.6",
+        "vulnerable_version_range": "\u003e= 6.5.0, \u003c 6.5.6"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.6.4",
+        "vulnerable_version_range": "\u003e= 6.6.0, \u003c 6.6.4"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.7.6",
+        "vulnerable_version_range": "\u003e= 6.7.0, \u003c 6.7.6"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.8.6",
+        "vulnerable_version_range": "\u003e= 6.8.0, \u003c 6.8.6"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.9.10",
+        "vulnerable_version_range": "\u003e= 6.9.0, \u003c 6.9.10"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.10.8",
+        "vulnerable_version_range": "\u003e= 6.10.0, \u003c 6.10.8"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.11.5",
+        "vulnerable_version_range": "\u003e= 6.11.0, \u003c 6.11.5"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.12.7",
+        "vulnerable_version_range": "\u003e= 6.12.0, \u003c 6.12.7"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.13.5",
+        "vulnerable_version_range": "\u003e= 6.13.0, \u003c 6.13.5"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.14.4",
+        "vulnerable_version_range": "\u003e= 6.14.0, \u003c 6.14.4"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.15.5",
+        "vulnerable_version_range": "\u003e= 6.15.0, \u003c 6.15.5"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2026-8723",
+    "ghsa_id": "GHSA-q8mj-m7cp-5q26",
+    "html_url": "https://github.com/ljharb/qs/security/advisories/GHSA-q8mj-m7cp-5q26",
+    "published_at": "2026-05-16T23:21:41Z",
+    "severity": "medium",
+    "state": "published",
+    "summary": "remotely triggerable DoS: qs.stringify crashes with TypeError on null/undefined entries in comma-format arrays when encodeValuesOnly is set",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.11.5",
+        "vulnerable_version_range": "\u003e= 6.11.1, \u003c 6.11.5"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.12.7",
+        "vulnerable_version_range": "\u003e= 6.12.0, \u003c 6.12.7"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.13.5",
+        "vulnerable_version_range": "\u003e= 6.13.0, \u003c 6.13.5"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.14.4",
+        "vulnerable_version_range": "\u003e= 6.14.0, \u003c 6.14.4"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.15.2",
+        "vulnerable_version_range": "\u003e= 6.15.0, \u003c 6.15.2"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2026-2391",
+    "ghsa_id": "GHSA-w7fw-mjwx-w883",
+    "html_url": "https://github.com/ljharb/qs/security/advisories/GHSA-w7fw-mjwx-w883",
+    "published_at": "2026-02-12T04:39:47Z",
+    "severity": "low",
+    "state": "published",
+    "summary": "qs's arrayLimit bypass in comma parsing allows denial of service",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.10.8",
+        "vulnerable_version_range": "\u003e= 6.7.0, \u003c 6.10.8"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.11.5",
+        "vulnerable_version_range": "\u003e= 6.11.0, \u003c 6.11.5"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.12.7",
+        "vulnerable_version_range": "\u003e= 6.12.0, \u003c 6.12.7"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.13.5",
+        "vulnerable_version_range": "\u003e= 6.13.0, \u003c 6.13.5"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.14.2",
+        "vulnerable_version_range": "\u003e= 6.14.0, \u003c 6.14.2"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2025-15284",
+    "ghsa_id": "GHSA-6rw7-vpxm-498p",
+    "html_url": "https://github.com/ljharb/qs/security/advisories/GHSA-6rw7-vpxm-498p",
+    "published_at": "2025-12-29T22:53:45Z",
+    "severity": "low",
+    "state": "published",
+    "summary": "arrayLimit bypass in bracket notation allows DoS via memory exhaustion",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.10.8",
+        "vulnerable_version_range": "\u003c 6.10.8"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.11.5",
+        "vulnerable_version_range": "\u003e= 6.11.0, \u003c 6.11.5"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.12.7",
+        "vulnerable_version_range": "\u003e= 6.12.0, \u003c 6.12.7"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.13.5",
+        "vulnerable_version_range": "\u003e= 6.13.0, \u003c 6.13.5"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "qs"},
+        "patched_versions": "6.14.1",
+        "vulnerable_version_range": "\u003e= 6.14.0, \u003c 6.14.1"
+      }
+    ],
+    "withdrawn_at": null
+  }
+]
