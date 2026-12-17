@@ -19,7 +19,10 @@ describe('InMemorySessionStore setTitle', () => {
 
   it('is a no-op for a session id the store does not hold, without throwing', () => {
     const store = new InMemorySessionStore();
-    expect(() => store.setTitle('missing', 'title')).not.toThrow();
+
+    store.setTitle('missing', 'title');
+
+    expect(store.get('missing')).toBeUndefined();
   });
 
   describe('with an aged-out session', () => {

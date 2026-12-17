@@ -263,6 +263,7 @@ describe('the conversation list frame', () => {
   });
 
   it('carries a title on the wire when the store holds one, both with and without previews switched on', async () => {
+    const isoAhead = new Date(AHEAD).toISOString();
     const titled = storeListing(new InMemorySessionStore(), () => [
       {
         sessionId: 's1',
@@ -270,6 +271,7 @@ describe('the conversation list frame', () => {
         updatedAt: new Date(AHEAD),
         entryCount: 1,
         title: 'Cancel subscription',
+        preview: 'How do I cancel?',
       },
       {
         sessionId: 's2',
@@ -287,12 +289,38 @@ describe('the conversation list frame', () => {
       await asks(withoutPreviews.url, {type: 'list_conversations'}, 'conversation_list').reply
     ).conversations as SessionSummary[];
 
-    expect({
-      withPreviews: withPreviewsRows.map(row => ('title' in row ? row.title : 'absent')),
-      withoutPreviews: withoutPreviewsRows.map(row => ('title' in row ? row.title : 'absent')),
-    }).toEqual({
-      withPreviews: ['Cancel subscription', 'absent'],
-      withoutPreviews: ['Cancel subscription', 'absent'],
+    expect({withPreviews: withPreviewsRows, withoutPreviews: withoutPreviewsRows}).toStrictEqual({
+      withPreviews: [
+        {
+          sessionId: 's1',
+          createdAt: isoAhead,
+          updatedAt: isoAhead,
+          entryCount: 1,
+          title: 'Cancel subscription',
+          preview: 'How do I cancel?',
+        },
+        {
+          sessionId: 's2',
+          createdAt: isoAhead,
+          updatedAt: isoAhead,
+          entryCount: 0,
+        },
+      ],
+      withoutPreviews: [
+        {
+          sessionId: 's1',
+          createdAt: isoAhead,
+          updatedAt: isoAhead,
+          entryCount: 1,
+          title: 'Cancel subscription',
+        },
+        {
+          sessionId: 's2',
+          createdAt: isoAhead,
+          updatedAt: isoAhead,
+          entryCount: 0,
+        },
+      ],
     });
   });
 
@@ -587,6 +615,28 @@ describe('the conversation list frame', () => {
       id: 'newest',
       resumed: true,
       entries: 1,
+    });
+  });
+
+  it('keeps a title past 120 code points and with internal spacing intact, while cutting the preview beside it', async () => {
+    const store = new InMemorySessionStore();
+    const session = store.create('s1', 'u1');
+    session.entries.push({
+      role: 'user',
+      content: `  ${'q'.repeat(140)}  `,
+      timestamp: new Date(AHEAD).toISOString(),
+    });
+    const verbatimTitle = `  ${'A'.repeat(65)}  ${'B'.repeat(65)}  `;
+    store.setTitle('s1', verbatimTitle);
+    const {url} = await startEngineWith({sessionStore: store, history: labelling});
+
+    const {reply} = asks(url, {type: 'list_conversations'}, 'conversation_list');
+    const rows = (await reply).conversations as SessionSummary[];
+    const titled = rows.find(row => row.sessionId === 's1');
+
+    expect({title: titled?.title, preview: titled?.preview}).toEqual({
+      title: verbatimTitle,
+      preview: 'q'.repeat(120),
     });
   });
 });

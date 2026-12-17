@@ -52,4 +52,13 @@ describe('MongoSessionStore title durability', () => {
     await titler.setTitle('s1', 'Cold Cache Title');
     expect(((await reader.get('s1')) as ChatSession | undefined)?.title).toBe('Cold Cache Title');
   });
+
+  it('creates no document when setting a title on a session id the store does not hold', async () => {
+    const store = new MongoSessionStore({collection: collectionFor()});
+    await store.setTitle('missing', 'Ghost Title');
+    expect({
+      session: await store.get('missing'),
+      held: await collectionFor().countDocuments(),
+    }).toEqual({session: undefined, held: 0});
+  });
 });
