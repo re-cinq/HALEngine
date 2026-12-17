@@ -1,0 +1,19 @@
+[
+  {
+    "cve_id": "CVE-2025-65945",
+    "ghsa_id": "GHSA-869p-cjfg-cm3x",
+    "html_url": "https://github.com/auth0/node-jws/security/advisories/GHSA-869p-cjfg-cm3x",
+    "published_at": "2025-12-04T12:02:56Z",
+    "severity": "high",
+    "state": "published",
+    "summary": "Improper HMAC Signature Verification in auth0/node-jws",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "https://github.com/auth0/node-jws"},
+        "patched_versions": "3.2.3 or 4.0.1",
+        "vulnerable_version_range": " \u003c=3.2.2 || 4.0.0"
+      }
+    ],
+    "withdrawn_at": null
+  }
+]
