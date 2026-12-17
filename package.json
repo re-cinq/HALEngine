@@ -53,6 +53,7 @@
     "check:spec-status": "node scripts/check-spec-status.mjs",
     "check:audit": "node scripts/check-audit.mjs",
     "check:action-pins": "node scripts/check-action-pins.mjs",
+    "check:package-advisories": "node scripts/check-package-advisories.mjs",
     "check:version": "bash scripts/check-version.sh",
     "docs:check": "node scripts/check-doc-blocks.mjs",
     "docs:check-paths": "node scripts/check-doc-paths.mjs",

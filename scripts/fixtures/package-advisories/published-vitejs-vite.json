@@ -1,0 +1,847 @@
+[
+  {
+    "cve_id": "CVE-2026-140098",
+    "ghsa_id": "GHSA-qppr-rxr4-jjq2",
+    "html_url": "https://github.com/vitejs/vite/security/advisories/GHSA-qppr-rxr4-jjq2",
+    "published_at": "2026-11-26T10:16:31Z",
+    "severity": "medium",
+    "state": "published",
+    "summary": "[beta only] files otuside `server.fs.allow` and not included in `server.fs.deny` can be served by two requests using `?worker`",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "8.4.0-beta.2",
+        "vulnerable_version_range": "8.4.0-beta.1"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2026-140097",
+    "ghsa_id": "GHSA-p4f5-76q4-ffq7",
+    "html_url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+    "published_at": "2026-11-10T01:35:55Z",
+    "severity": "critical",
+    "state": "published",
+    "summary": "Remote code execution using `__vite-browser-external` virtual module",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "8.3.7",
+        "vulnerable_version_range": "\u003e=8.3.0,\u003c=8.3.6"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "8.2.5",
+        "vulnerable_version_range": "\u003e=8.2.0,\u003c=8.2.4"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "8.1.7",
+        "vulnerable_version_range": "\u003e=8.0.0,\u003c=8.1.6"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "7.3.8",
+        "vulnerable_version_range": "\u003e=7.0.0,\u003c=7.3.7"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "6.4.6",
+        "vulnerable_version_range": "\u003e= 4.0.0,\u003c=6.4.5"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite-plus"},
+        "patched_versions": "1.5.1",
+        "vulnerable_version_range": "\u003c=1.5.0"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2026-118662",
+    "ghsa_id": "GHSA-8g5g-mxqh-grgj",
+    "html_url": "https://github.com/vitejs/vite/security/advisories/GHSA-8g5g-mxqh-grgj",
+    "published_at": "2026-10-21T05:36:46Z",
+    "severity": "medium",
+    "state": "published",
+    "summary": "`server.fs.deny` bypassed with queries for v6",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "6.4.5",
+        "vulnerable_version_range": "6.4.4"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2026-112946",
+    "ghsa_id": "GHSA-rq7h-c2jc-7f22",
+    "html_url": "https://github.com/vitejs/vite/security/advisories/GHSA-rq7h-c2jc-7f22",
+    "published_at": "2026-10-06T14:15:31Z",
+    "severity": "medium",
+    "state": "published",
+    "summary": "Files outside `server.fs.allow` could be served when project paths match system paths on non-Windows machine",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "8.3.3",
+        "vulnerable_version_range": "\u003e=8.3.0,\u003c=8.3.2"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "8.2.4",
+        "vulnerable_version_range": "\u003e=8.2.0,\u003c=8.2.3"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "8.1.6",
+        "vulnerable_version_range": "\u003e=8.0.0,\u003c=8.1.5"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "7.3.7",
+        "vulnerable_version_range": "\u003e=7.0.0,\u003c=7.3.6"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "6.4.4",
+        "vulnerable_version_range": "\u003c=6.4.3"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite-plus"},
+        "patched_versions": "1.1.0",
+        "vulnerable_version_range": "\u003c=1.0.0"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2026-112947",
+    "ghsa_id": "GHSA-vfpm-58rq-9qcg",
+    "html_url": "https://github.com/vitejs/vite/security/advisories/GHSA-vfpm-58rq-9qcg",
+    "published_at": "2026-10-06T14:15:34Z",
+    "severity": "medium",
+    "state": "published",
+    "summary": "First 4 bytes of files outside of `server.fs` setting is exposed by `?vite-wasm-instance`",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "8.3.3",
+        "vulnerable_version_range": "\u003e=8.3.0,\u003c=8.3.2"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "8.2.4",
+        "vulnerable_version_range": "\u003e= 8.2.0, \u003c= 8.2.3"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite-plus"},
+        "patched_versions": "1.1.0",
+        "vulnerable_version_range": "\u003e=0.2.8, \u003c=1.0.0"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2026-112945",
+    "ghsa_id": "GHSA-9jrq-w75r-8gcw",
+    "html_url": "https://github.com/vitejs/vite/security/advisories/GHSA-9jrq-w75r-8gcw",
+    "published_at": "2026-10-06T14:15:37Z",
+    "severity": "low",
+    "state": "published",
+    "summary": "Cross origin script execution through Vite custom middleware",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "8.3.3",
+        "vulnerable_version_range": "\u003e=8.3.0,\u003c=8.3.2"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "8.2.4",
+        "vulnerable_version_range": "\u003e=8.2.0,\u003c=8.2.3"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "8.1.6",
+        "vulnerable_version_range": "\u003e=8.0.0,\u003c=8.1.5"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "7.3.7",
+        "vulnerable_version_range": "\u003e=7.0.0,\u003c=7.3.6"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "6.4.4",
+        "vulnerable_version_range": "\u003c=6.4.3"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite-plus"},
+        "patched_versions": "1.1.0",
+        "vulnerable_version_range": "\u003c=1.0.0"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2026-53571",
+    "ghsa_id": "GHSA-fx2h-pf6j-xcff",
+    "html_url": "https://github.com/vitejs/vite/security/advisories/GHSA-fx2h-pf6j-xcff",
+    "published_at": "2026-06-01T13:32:24Z",
+    "severity": "medium",
+    "state": "published",
+    "summary": "`server.fs.deny` bypass on Windows alternate paths",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "8.0.16",
+        "vulnerable_version_range": "\u003e=8.0.0,\u003c=8.0.15"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "7.3.5",
+        "vulnerable_version_range": "\u003e=7.0.0,\u003c=7.3.4"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "6.4.3",
+        "vulnerable_version_range": "\u003c=6.4.2"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite-plus"},
+        "patched_versions": "0.1.24",
+        "vulnerable_version_range": "\u003c=0.1.23"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2026-39365",
+    "ghsa_id": "GHSA-4w7w-66w2-5vf9",
+    "html_url": "https://github.com/vitejs/vite/security/advisories/GHSA-4w7w-66w2-5vf9",
+    "published_at": "2026-04-06T12:13:21Z",
+    "severity": "medium",
+    "state": "published",
+    "summary": "Path Traversal in Optimized Deps `.map` Handling",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "8.0.5",
+        "vulnerable_version_range": "\u003e=8.0.0,\u003c=8.0.4"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "7.3.2",
+        "vulnerable_version_range": "\u003e=7.0.0,\u003c=7.3.1"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "6.4.2",
+        "vulnerable_version_range": "\u003c=6.4.1"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite-plus"},
+        "patched_versions": "0.1.16",
+        "vulnerable_version_range": "\u003c=0.1.15"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2026-39364",
+    "ghsa_id": "GHSA-v2wj-q39q-566r",
+    "html_url": "https://github.com/vitejs/vite/security/advisories/GHSA-v2wj-q39q-566r",
+    "published_at": "2026-04-06T12:12:37Z",
+    "severity": "medium",
+    "state": "published",
+    "summary": "`server.fs.deny` bypassed with queries",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "8.0.5",
+        "vulnerable_version_range": "\u003e=8.0.0,\u003c=8.0.4"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "7.3.2",
+        "vulnerable_version_range": "\u003e=7.1.0,\u003c=7.3.1"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite-plus"},
+        "patched_versions": "0.1.16",
+        "vulnerable_version_range": "\u003c=0.1.15"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2026-39363",
+    "ghsa_id": "GHSA-p9ff-h696-f583",
+    "html_url": "https://github.com/vitejs/vite/security/advisories/GHSA-p9ff-h696-f583",
+    "published_at": "2026-04-06T12:11:59Z",
+    "severity": "high",
+    "state": "published",
+    "summary": "Arbitrary File Read via Vite Dev Server WebSocket",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "8.0.5",
+        "vulnerable_version_range": "\u003e=8.0.0,\u003c=8.0.4"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "7.3.2",
+        "vulnerable_version_range": "\u003e=7.0.0,\u003c=7.3.1"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "6.4.2",
+        "vulnerable_version_range": "\u003e=6.0.0,\u003c=6.4.1"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite-plus"},
+        "patched_versions": "0.1.16",
+        "vulnerable_version_range": "\u003c=0.1.15"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2025-62522",
+    "ghsa_id": "GHSA-93m4-6634-74q7",
+    "html_url": "https://github.com/vitejs/vite/security/advisories/GHSA-93m4-6634-74q7",
+    "published_at": "2025-10-20T05:41:09Z",
+    "severity": "medium",
+    "state": "published",
+    "summary": "`server.fs.deny` bypassed with `\\` on Windows",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "7.1.11",
+        "vulnerable_version_range": "\u003e=7.1.0,\u003c=7.1.10"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "7.0.8",
+        "vulnerable_version_range": "\u003e=7.0.0,\u003c=7.0.7"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "6.4.1",
+        "vulnerable_version_range": "\u003e=6.0.0,\u003c=6.4.0"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "5.4.21",
+        "vulnerable_version_range": "\u003e=2.9.18,\u003c3.0.0,\u003e=3.2.9,\u003c4.0.0,\u003e=4.5.3,\u003c5.0.0,\u003e=5.2.6,\u003c=5.4.20"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2025-58751",
+    "ghsa_id": "GHSA-g4jq-h2w9-997c",
+    "html_url": "https://github.com/vitejs/vite/security/advisories/GHSA-g4jq-h2w9-997c",
+    "published_at": "2025-09-08T07:03:21Z",
+    "severity": "medium",
+    "state": "published",
+    "summary": "Files starting with the same name with the public directory were served",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "7.1.5",
+        "vulnerable_version_range": "\u003e=7.1.0,\u003c=7.1.4"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "7.0.7",
+        "vulnerable_version_range": "\u003e=7.0.0,\u003c=7.0.6"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "6.3.6",
+        "vulnerable_version_range": "\u003e=6.0.0,\u003c=6.3.5"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "5.4.20",
+        "vulnerable_version_range": "\u003c=5.4.19"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2025-58752",
+    "ghsa_id": "GHSA-jqfw-vq24-v9c3",
+    "html_url": "https://github.com/vitejs/vite/security/advisories/GHSA-jqfw-vq24-v9c3",
+    "published_at": "2025-09-08T07:03:19Z",
+    "severity": "medium",
+    "state": "published",
+    "summary": "`server.fs` settings was not applied to HTML files",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "7.1.5",
+        "vulnerable_version_range": "\u003e=7.1.0,\u003c=7.1.4"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "7.0.7",
+        "vulnerable_version_range": "\u003e=7.0.0,\u003c=7.0.6"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "6.3.6",
+        "vulnerable_version_range": "\u003e=6.0.0,\u003c=6.3.5"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "5.4.20",
+        "vulnerable_version_range": "\u003c=5.4.19"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2025-46565",
+    "ghsa_id": "GHSA-859w-5945-r5v3",
+    "html_url": "https://github.com/vitejs/vite/security/advisories/GHSA-859w-5945-r5v3",
+    "published_at": "2025-04-30T08:11:08Z",
+    "severity": "medium",
+    "state": "published",
+    "summary": "`server.fs.deny` bypassed with `/.` for files under project `root`",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=6.3.4",
+        "vulnerable_version_range": "\u003e=6.3.0, \u003c=6.3.3"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=6.2.7, \u003c6.3.0",
+        "vulnerable_version_range": "\u003e=6.2.0, \u003c=6.2.6"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=6.1.6, \u003c6.2.0",
+        "vulnerable_version_range": "\u003e=6.0.0, \u003c=6.1.5"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=5.4.19, \u003c6.0.0",
+        "vulnerable_version_range": "\u003e=5.0.0, \u003c=5.4.18"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=4.5.14, \u003c5.0.0",
+        "vulnerable_version_range": "\u003c=4.5.13"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2025-32395",
+    "ghsa_id": "GHSA-356w-63v5-8wf4",
+    "html_url": "https://github.com/vitejs/vite/security/advisories/GHSA-356w-63v5-8wf4",
+    "published_at": "2025-04-10T07:07:20Z",
+    "severity": "high",
+    "state": "published",
+    "summary": "`server.fs.deny` bypassed with an invalid `request-target`",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=6.2.6",
+        "vulnerable_version_range": "\u003e=6.2.0, \u003c=6.2.5"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=6.1.5, \u003c6.2.0",
+        "vulnerable_version_range": "\u003e=6.1.0, \u003c=6.1.4"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=6.0.15, \u003c6.1.0",
+        "vulnerable_version_range": "\u003e=6.0.0, \u003c=6.0.14"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=5.4.18, \u003c6.0.0",
+        "vulnerable_version_range": "\u003e=5.0.0, \u003c=5.4.17"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=4.5.13, \u003c5.0.0",
+        "vulnerable_version_range": "\u003c=4.5.12"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2025-31486",
+    "ghsa_id": "GHSA-xcj6-pq6g-qj4x",
+    "html_url": "https://github.com/vitejs/vite/security/advisories/GHSA-xcj6-pq6g-qj4x",
+    "published_at": "2025-04-03T10:01:21Z",
+    "severity": "high",
+    "state": "published",
+    "summary": "`server.fs.deny` bypassed with `.svg` or relative paths",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=6.2.5",
+        "vulnerable_version_range": "\u003e=6.2.0, \u003c=6.2.4"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=6.1.4, \u003c6.2.0",
+        "vulnerable_version_range": "\u003e=6.1.0, \u003c=6.1.3"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=6.0.14, \u003c6.1.0",
+        "vulnerable_version_range": "\u003e=6.0.0, \u003c=6.0.13"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=5.4.17, \u003c6.0.0",
+        "vulnerable_version_range": "\u003e=5.0.0, \u003c=5.4.16"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=4.5.12, \u003c5.0.0",
+        "vulnerable_version_range": "\u003c=4.5.11"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2025-31125",
+    "ghsa_id": "GHSA-4r4m-qw57-chr8",
+    "html_url": "https://github.com/vitejs/vite/security/advisories/GHSA-4r4m-qw57-chr8",
+    "published_at": "2025-03-31T10:12:27Z",
+    "severity": "high",
+    "state": "published",
+    "summary": "`server.fs.deny` bypassed for `inline` and `raw` with `?import` query",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=6.2.4",
+        "vulnerable_version_range": "\u003e=6.2.0, \u003c=6.2.3"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=6.1.3, \u003c6.2.0",
+        "vulnerable_version_range": "\u003e=6.1.0, \u003c=6.1.2"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=6.0.13, \u003c6.1.0",
+        "vulnerable_version_range": "\u003e=6.0.0, \u003c=6.0.12"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=5.4.16, \u003c6.0.0",
+        "vulnerable_version_range": "\u003e=5.0.0, \u003c=5.4.15"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=4.5.11, \u003c5.0.0",
+        "vulnerable_version_range": "\u003c=4.5.10"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2025-30208",
+    "ghsa_id": "GHSA-x574-m823-4x7w",
+    "html_url": "https://github.com/vitejs/vite/security/advisories/GHSA-x574-m823-4x7w",
+    "published_at": "2025-03-24T10:24:13Z",
+    "severity": "high",
+    "state": "published",
+    "summary": " server.fs.deny bypassed when using `?raw??`",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=6.2.3",
+        "vulnerable_version_range": "\u003e=6.2.0, \u003c=6.2.2"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=6.1.2, \u003c6.2.0",
+        "vulnerable_version_range": "\u003e=6.1.0, \u003c=6.1.1"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=6.0.12, \u003c6.1.0",
+        "vulnerable_version_range": "\u003e=6.0.0, \u003c=6.0.11"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=5.4.15, \u003c6.0.0",
+        "vulnerable_version_range": "\u003e=5.0.0, \u003c=5.4.14"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=4.5.10, \u003c5.0.0",
+        "vulnerable_version_range": "\u003c=4.5.9"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2025-24010",
+    "ghsa_id": "GHSA-vg6x-rcgg-rjx6",
+    "html_url": "https://github.com/vitejs/vite/security/advisories/GHSA-vg6x-rcgg-rjx6",
+    "published_at": "2025-01-20T10:10:42Z",
+    "severity": "medium",
+    "state": "published",
+    "summary": "Any websites were able to send any requests to the development server and read the response",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=6.0.9",
+        "vulnerable_version_range": "\u003e=6.0.0, \u003c=6.0.8"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=5.4.12, \u003c6.0.0",
+        "vulnerable_version_range": "\u003e=5.0.0, \u003c=5.4.11"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=4.5.6, \u003c5.0.0",
+        "vulnerable_version_range": "\u003c=4.5.5"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2024-45812",
+    "ghsa_id": "GHSA-64vr-g452-qvp3",
+    "html_url": "https://github.com/vitejs/vite/security/advisories/GHSA-64vr-g452-qvp3",
+    "published_at": "2024-09-17T09:12:49Z",
+    "severity": "medium",
+    "state": "published",
+    "summary": "DOM Clobbering gadget found in vite bundled scripts that leads to XSS",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=5.4.6",
+        "vulnerable_version_range": "\u003e=5.4.0, \u003c=5.4.5"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=5.3.6, \u003c5.4.0",
+        "vulnerable_version_range": "\u003e=5.3.0, \u003c=5.3.5"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=5.2.14, \u003c5.3.0",
+        "vulnerable_version_range": "\u003e=5.1.0, \u003c=5.2.13"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=5.1.8, \u003c5.2.0",
+        "vulnerable_version_range": "\u003e=5.0.0, \u003c=5.1.7"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=4.5.5, \u003c5.0.0",
+        "vulnerable_version_range": "\u003e=4.0.0, \u003c=4.5.3"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=3.2.11, \u003c4.0.0",
+        "vulnerable_version_range": "\u003c=3.2.10"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2024-45811",
+    "ghsa_id": "GHSA-9cwx-2883-4wfx",
+    "html_url": "https://github.com/vitejs/vite/security/advisories/GHSA-9cwx-2883-4wfx",
+    "published_at": "2024-09-17T09:12:39Z",
+    "severity": "high",
+    "state": "published",
+    "summary": "server.fs.deny bypassed when using ?import\u0026raw",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=5.4.6",
+        "vulnerable_version_range": "\u003e=5.4.0, \u003c=5.4.5"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=5.3.6, \u003c5.4.0",
+        "vulnerable_version_range": "\u003e=5.3.0, \u003c=5.3.5"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=5.2.14, \u003c5.3.0",
+        "vulnerable_version_range": "\u003e=5.0.0, \u003c=5.2.13"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=5.1.8, \u003c5.2.0",
+        "vulnerable_version_range": "\u003e=5.0.0, \u003c=5.1.7"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=4.5.5, \u003c5.0.0",
+        "vulnerable_version_range": "\u003e=4.0.0, \u003c=4.5.3"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=3.2.11, \u003c4.0.0",
+        "vulnerable_version_range": "\u003c=3.2.10"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2024-31207",
+    "ghsa_id": "GHSA-8jhw-289h-jh2g",
+    "html_url": "https://github.com/vitejs/vite/security/advisories/GHSA-8jhw-289h-jh2g",
+    "published_at": "2024-04-03T11:28:40Z",
+    "severity": "medium",
+    "state": "published",
+    "summary": "`server.fs.deny` did not deny requests for patterns with directories.",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "2.9.18",
+        "vulnerable_version_range": "\u003e=2.7.0, \u003c= 2.9.17"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "3.2.10",
+        "vulnerable_version_range": "\u003e=3.0.0, \u003c=3.2.8"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "4.5.3",
+        "vulnerable_version_range": "\u003e=4.0.0, \u003c=4.5.2"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "5.0.13",
+        "vulnerable_version_range": "\u003e=5.0.0, \u003c=5.0.12"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "5.1.7",
+        "vulnerable_version_range": "\u003e=5.1.0, \u003c=5.1.6"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "5.2.6",
+        "vulnerable_version_range": "\u003e=5.2.0, \u003c=5.2.5"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2024-23331",
+    "ghsa_id": "GHSA-c24v-8rfc-w8vw",
+    "html_url": "https://github.com/vitejs/vite/security/advisories/GHSA-c24v-8rfc-w8vw",
+    "published_at": "2024-01-19T14:22:35Z",
+    "severity": "medium",
+    "state": "published",
+    "summary": "Vite dev server option `server.fs.deny` can be bypassed when hosted on case-insensitive filesystem",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=2.9.17 \u003c3.0.0",
+        "vulnerable_version_range": "\u003e=2.7.0 \u003c=2.9.16"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=3.2.8 \u003c4.0.0",
+        "vulnerable_version_range": "\u003e=3.0.0 \u003c=3.2.7"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=4.5.2 \u003c5.0.0",
+        "vulnerable_version_range": "\u003e=4.0.0 \u003c=4.5.1"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=5.0.12",
+        "vulnerable_version_range": "\u003e=5.0.0 \u003c=5.0.11"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2023-49293",
+    "ghsa_id": "GHSA-92r3-m2mg-pj97",
+    "html_url": "https://github.com/vitejs/vite/security/advisories/GHSA-92r3-m2mg-pj97",
+    "published_at": "2023-12-04T22:07:59Z",
+    "severity": "low",
+    "state": "published",
+    "summary": "XSS vulnerability in `server.transformIndexHtml` via URL payload",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=4.4.12 \u003c4.5.0",
+        "vulnerable_version_range": "\u003e=4.4.0 \u003c=4.4.11"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=4.5.1 \u003c5.0.0",
+        "vulnerable_version_range": "4.5.0"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=5.0.5",
+        "vulnerable_version_range": "\u003e=5.0.0 \u003c=5.0.4"
+      }
+    ],
+    "withdrawn_at": null
+  },
+  {
+    "cve_id": "CVE-2023-34092",
+    "ghsa_id": "GHSA-353f-5xf4-qw67",
+    "html_url": "https://github.com/vitejs/vite/security/advisories/GHSA-353f-5xf4-qw67",
+    "published_at": "2023-06-01T11:09:57Z",
+    "severity": "medium",
+    "state": "published",
+    "summary": "Vite Server Options (server.fs.deny) can be bypassed using double forward-slash (//)",
+    "vulnerabilities": [
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=2.9.16 \u003c3.0.0",
+        "vulnerable_version_range": "2.9.15"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=3.2.7 \u003c4.0.0",
+        "vulnerable_version_range": "\u003e=3.0.2 \u003c=3.2.6"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=4.0.5 \u003c4.1.0",
+        "vulnerable_version_range": "\u003e=4.0.0 \u003c=4.0.4"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=4.1.5 \u003c4.2.0",
+        "vulnerable_version_range": "\u003e=4.1.0 \u003c=4.1.4"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=4.2.3 \u003c4.3.0",
+        "vulnerable_version_range": "\u003e=4.2.0 \u003c=4.2.2"
+      },
+      {
+        "package": {"ecosystem": "npm", "name": "vite"},
+        "patched_versions": "\u003e=4.3.9",
+        "vulnerable_version_range": "\u003e=4.3.0 \u003c=4.3.8"
+      }
+    ],
+    "withdrawn_at": null
+  }
+]

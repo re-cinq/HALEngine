@@ -400,6 +400,11 @@ For new provider support:
   fixed yet goes in `.github/audit-acknowledgements.json` carrying advisory,
   package, reason, ISO expiry and who acknowledged it; an expired entry fails
   the gate, so an acceptance cannot become permanent by neglect
+- Security: `npm run check:package-advisories` reads the advisories each
+  installed package's own GitHub repository has published, which `npm audit`
+  cannot see until GitHub reviews them, and fails at `high` and above.
+  `build-chain` runs it on the Monday schedule and by hand, never on a pull
+  request. Bowman UI runs a byte-for-byte copy, so a change here goes there too
 - License: Apache-2.0, declared in `package.json` and carried in `LICENSE`. No
   per-file licence headers: `re-lint/max-comment-lines` caps a comment at one
   line and exempts only tooling directives, so the thirteen-line Apache notice
