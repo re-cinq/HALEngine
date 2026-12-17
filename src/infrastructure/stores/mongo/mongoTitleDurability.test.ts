@@ -102,15 +102,14 @@ describe('MongoSessionStore title durability', () => {
     });
   });
 
-  it('omits title on get and listFor when a stored document holds a non-string title field', async () => {
+  it('omits title on get and listFor when a stored document has an absent, null or non-string title field', async () => {
     const at = new Date(SENT_AT);
     const collection = collectionFor();
     await collection.insertMany([
       {
-        _id: 'numeric-title',
+        _id: 'absent-title',
         userId: 'u1',
         entries: [],
-        title: 12345 as unknown as string,
         createdAt: at,
         updatedAt: at,
       },
@@ -122,23 +121,34 @@ describe('MongoSessionStore title durability', () => {
         createdAt: at,
         updatedAt: at,
       },
+      {
+        _id: 'numeric-title',
+        userId: 'u1',
+        entries: [],
+        title: 12345 as unknown as string,
+        createdAt: at,
+        updatedAt: at,
+      },
     ]);
     const store = new MongoSessionStore({collection});
 
-    const numericSession = await store.get('numeric-title');
+    const absentSession = await store.get('absent-title');
     const nullSession = await store.get('null-title');
+    const numericSession = await store.get('numeric-title');
     const summaries = await store.listFor('u1');
 
     expect({
-      numericSessionHasTitle: Object.hasOwn(numericSession ?? {}, 'title'),
-      nullSessionHasTitle: Object.hasOwn(nullSession ?? {}, 'title'),
-      summariesWithTitle: summaries.filter(summary => Object.hasOwn(summary, 'title')),
+      readIds: [absentSession?.sessionId, nullSession?.sessionId, numericSession?.sessionId],
+      sessionsWithTitle: [absentSession, nullSession, numericSession].filter(
+        session => session !== undefined && Object.hasOwn(session, 'title')
+      ),
       listedIds: summaries.map(summary => summary.sessionId),
+      summariesWithTitle: summaries.filter(summary => Object.hasOwn(summary, 'title')),
     }).toEqual({
-      numericSessionHasTitle: false,
-      nullSessionHasTitle: false,
+      readIds: ['absent-title', 'null-title', 'numeric-title'],
+      sessionsWithTitle: [],
+      listedIds: ['numeric-title', 'null-title', 'absent-title'],
       summariesWithTitle: [],
-      listedIds: ['numeric-title', 'null-title'],
     });
   });
 });
