@@ -262,6 +262,68 @@ describe('the conversation list frame', () => {
     ]);
   });
 
+  it('carries a title on the wire when the store holds one, both with and without previews switched on', async () => {
+    const isoAhead = new Date(AHEAD).toISOString();
+    const titled = storeListing(new InMemorySessionStore(), () => [
+      {
+        sessionId: 's1',
+        createdAt: new Date(AHEAD),
+        updatedAt: new Date(AHEAD),
+        entryCount: 1,
+        title: 'Cancel subscription',
+        preview: 'How do I cancel?',
+      },
+      {
+        sessionId: 's2',
+        createdAt: new Date(AHEAD),
+        updatedAt: new Date(AHEAD),
+        entryCount: 0,
+      },
+    ]);
+    const withPreviews = await startEngineWith({sessionStore: titled, history: labelling});
+    const withoutPreviews = await startEngineWith({sessionStore: titled, history: enabled});
+
+    const withPreviewsRows = (await asks(withPreviews.url, {type: 'list_conversations'}, 'conversation_list').reply)
+      .conversations as SessionSummary[];
+    const withoutPreviewsRows = (
+      await asks(withoutPreviews.url, {type: 'list_conversations'}, 'conversation_list').reply
+    ).conversations as SessionSummary[];
+
+    expect({withPreviews: withPreviewsRows, withoutPreviews: withoutPreviewsRows}).toStrictEqual({
+      withPreviews: [
+        {
+          sessionId: 's1',
+          createdAt: isoAhead,
+          updatedAt: isoAhead,
+          entryCount: 1,
+          title: 'Cancel subscription',
+          preview: 'How do I cancel?',
+        },
+        {
+          sessionId: 's2',
+          createdAt: isoAhead,
+          updatedAt: isoAhead,
+          entryCount: 0,
+        },
+      ],
+      withoutPreviews: [
+        {
+          sessionId: 's1',
+          createdAt: isoAhead,
+          updatedAt: isoAhead,
+          entryCount: 1,
+          title: 'Cancel subscription',
+        },
+        {
+          sessionId: 's2',
+          createdAt: isoAhead,
+          updatedAt: isoAhead,
+          entryCount: 0,
+        },
+      ],
+    });
+  });
+
   it('sends only the four summary fields, so a store answering whole sessions leaks neither entries nor credentials', async () => {
     const whole = [
       {
@@ -553,6 +615,58 @@ describe('the conversation list frame', () => {
       id: 'newest',
       resumed: true,
       entries: 1,
+    });
+  });
+
+  it('derives no title from entries, and keeps a stored one past 120 code points with spacing intact', async () => {
+    const store = new InMemorySessionStore();
+    const titledSession = store.create('s1', 'u1');
+    titledSession.entries.push({
+      role: 'user',
+      content: `  ${'q'.repeat(140)}  `,
+      timestamp: new Date(AHEAD + 1000).toISOString(),
+    });
+    const verbatimTitle = `  ${'A'.repeat(65)}  ${'B'.repeat(65)}  `;
+    store.setTitle('s1', verbatimTitle);
+
+    const plainSession = store.create('s2', 'u1');
+    plainSession.entries.push(
+      {
+        role: 'user',
+        content: '  How   do I cancel?  ',
+        timestamp: new Date(AHEAD).toISOString(),
+      },
+      {
+        role: 'assistant',
+        content: 'Open account settings.',
+        timestamp: new Date(AHEAD + 500).toISOString(),
+        isStreaming: false,
+      }
+    );
+    const {url} = await startEngineWith({sessionStore: store, history: labelling});
+
+    const {reply} = asks(url, {type: 'list_conversations'}, 'conversation_list');
+    const rows = (await reply).conversations as SessionSummary[];
+    const titled = rows.find(row => row.sessionId === 's1');
+    const plain = rows.find(row => row.sessionId === 's2');
+
+    expect({titled, plain, plainSessionTitle: plainSession.title}).toStrictEqual({
+      titled: {
+        sessionId: 's1',
+        createdAt: titledSession.createdAt,
+        updatedAt: new Date(AHEAD + 1000).toISOString(),
+        entryCount: 1,
+        title: verbatimTitle,
+        preview: 'q'.repeat(120),
+      },
+      plain: {
+        sessionId: 's2',
+        createdAt: plainSession.createdAt,
+        updatedAt: new Date(AHEAD + 500).toISOString(),
+        entryCount: 2,
+        preview: 'How do I cancel?',
+      },
+      plainSessionTitle: undefined,
     });
   });
 });
