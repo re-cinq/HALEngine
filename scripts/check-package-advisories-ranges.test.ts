@@ -24,14 +24,18 @@ const HELD = [
   ['<= 3.17.3, >= 3.18.0, <= 3.18.3 ', '3.18.2'],
   ['<= 3.17.3, >= 3.18.0, <= 3.18.3 ', '3.17.0'],
   ['>=2.9.18,<3.0.0,>=3.2.9,<4.0.0,>=4.5.3,<5.0.0', '4.5.5'],
+  ['>= 6.7.0 < 6.28.1; 7.0.0 < 7.29.1; 8.0.0 < 8.10.2', '7.0.0'],
   ['>= 6.7.0 < 6.28.1; 7.0.0 < 7.29.1; 8.0.0 < 8.10.2', '7.10.0'],
   ['1 <=1.28.1 || 2 <=2.0.5 || 3 <=3.20.3 || 4 <=4.9.1', '3.20.3'],
   ['<5.7.3 || >=6.0.0 <6.3.2 || >=7.0.0 <7.8.6', '7.8.5'],
   [' <=3.2.2 || 4.0.0', '4.0.0'],
+  ['7.0.0 - 7.29.14', '7.0.0'],
   ['7.0.0 - 7.29.14', '7.29.14'],
   ['<7.26.10, 8.0.0-alpha.0 - 8.0.0-alpha.16', '8.0.0-alpha.3'],
   ['8.0.0-alpha.0 - 8.0.0-alpha.12', '8.0.0-alpha.9'],
+  ['2.0.0-2.16.10, 3.0.0-3.3.1', '3.0.0'],
   ['2.0.0-2.16.10, 3.0.0-3.3.1', '3.2.0'],
+  ['2.0.0-2.16.10, 3.0.0-3.3.1', '3.3.1'],
   ['v0.26.0 - v0.34.1', '0.30.0'],
   ['<= v0.35.1', '0.35.1'],
   ['≤ 3.4.1 ', '3.4.1'],
@@ -43,7 +47,9 @@ const HELD = [
   ['19.0.0, 19.0.1, 19.1.0, 19.1.1, 19.2.0', '19.1.1'],
   ['19.1.5 19.2.0', '19.2.0'],
   ['8.4.0-beta.1', '8.4.0-beta.1'],
+  ['< 8.0.0', '8.0.0-alpha.3'],
   ['*', '0.2.2'],
+  ['v0.33.1+', '0.33.1'],
   ['v0.33.1+', '0.35.2'],
   ['>= 9.0.0, 8.4.0', '8.4.0'],
   ['>=3.9.0, <=3.9.9; 3.9.9 tested', '3.9.9'],
@@ -66,7 +72,16 @@ const LEFT_ALONE = [
   ['<= 3.17.3, >= 3.18.0, <= 3.18.3 ', '3.17.5'],
   ['>= 6.7.0 < 6.28.1; 7.0.0 < 7.29.1; 8.0.0 < 8.10.2', '8.10.2'],
   ['1 <=1.28.1 || 2 <=2.0.5 || 3 <=3.20.3 || 4 <=4.9.1', '1.28.2'],
+  ['7.0.0 - 7.29.14', '6.29.0'],
   ['7.0.0 - 7.29.14', '7.29.15'],
+  ['2.0.0-2.16.10, 3.0.0-3.3.1', '2.17.0'],
+  ['2.0.0-2.16.10, 3.0.0-3.3.1', '3.3.2'],
+  ['v0.33.1+', '0.33.0'],
+  ['>= 8.0.0', '8.0.0-alpha.3'],
+  ['≤ 3.4.1 ', '3.4.2'],
+  ['=< 5.8.1', '5.8.2'],
+  ['==8.0.0', '8.0.1'],
+  ['>3.0 and < 3.5.1', '3.5.1'],
   ['8.0.0-alpha.0 - 8.0.0-alpha.12', '8.0.0-alpha.13'],
   ['<7.26.10, 8.0.0-alpha.0 - 8.0.0-alpha.16', '8.0.0'],
   ['8.4.0-beta.1', '8.4.0'],
@@ -141,10 +156,13 @@ const LINES = {
     '1.20.0': 'covered',
     '1.20.2': 'covered',
     '1.19.6': 'clear',
+    '1.19.7': 'clear',
     '1.20.3': 'clear',
     '1.21.4': 'clear',
   }),
+  belowOwnFix: judged('>= 1.2.0, <= 1.2.3', '1.2.5', {'1.2.3': 'covered', '1.2.4': 'clear'}),
   noFixOnMinorLine: judged('>= 1.2.0', '1.2.5, 1.4.2', {'1.3.0': 'covered', '1.5.0': 'clear'}),
+  noFixInMajorLine: judged('>= 1.0.0', '1.2.5, 3.1.4', {'2.0.0': 'covered', '4.0.0': 'clear'}),
   ownMajorLine: [
     ...judged('>= 1.0.0', '1.2.5, 2.5.3', {'1.5.0': 'clear'}),
     ...judged('>= 1.0.0', '1.5.2, 2.6.0', {'2.5.0': 'covered'}),
@@ -254,12 +272,20 @@ describe('check-package-advisories on the ranges maintainers write', () => {
     expect(misread(LINES.argoCd)).toEqual([]);
   });
 
-  it('settles cert-manager ">= 1.18.0, <= 1.20.2" fixed in 1.19.6 and 1.20.3 by the fix on the same minor line, so 1.19.6 is past a range that still holds it', () => {
+  it('settles cert-manager ">= 1.18.0, <= 1.20.2" fixed in 1.19.6 and 1.20.3 by the fix on the same minor line, so 1.19.6 and 1.19.7 are past a range that still holds them', () => {
     expect(misread(LINES.certManager)).toEqual([]);
   });
 
   it('counts a version with no fix on its minor line as past them only once it has reached every fix of its major line, as 1.5.0 has and 1.3.0 has not for 1.2.5 and 1.4.2', () => {
     expect(misread(LINES.noFixOnMinorLine)).toEqual([]);
+  });
+
+  it('lets the range decide below the fix of the same minor line, so ">= 1.2.0, <= 1.2.3" fixed in 1.2.5 holds 1.2.3 and leaves 1.2.4 alone', () => {
+    expect(misread(LINES.belowOwnFix)).toEqual([]);
+  });
+
+  it('counts a version with no fix in its major line as past them only once it has reached every fix named, as 4.0.0 has and 2.0.0 has not for 1.2.5 and 3.1.4', () => {
+    expect(misread(LINES.noFixInMajorLine)).toEqual([]);
   });
 
   it('judges a version by its own major line alone, so 1.5.0 is past 1.2.5 whatever 2.5.3 fixes and 2.5.0 is short of 2.6.0 whatever 1.5.2 fixes', () => {
