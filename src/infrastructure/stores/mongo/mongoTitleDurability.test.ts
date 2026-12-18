@@ -10,13 +10,31 @@ describe('MongoSessionStore title durability', () => {
   const collectionFor = mongoCollection();
 
   it('a title written by setTitle survives a subsequent save', async () => {
-    const store = new MongoSessionStore({collection: collectionFor()});
+    const writer = new MongoSessionStore({collection: collectionFor()});
+    const titler = new MongoSessionStore({collection: collectionFor()});
+    const plainSession = (await writer.create('s1', 'u1')) as ChatSession;
+    const editedSession = (await writer.create('s2', 'u1')) as ChatSession;
+
+    await titler.setTitle('s1', 'Surviving Title');
+    await writer.setTitle('s2', 'Stored Title');
+    editedSession.title = 'Conflicting Local Title';
+    plainSession.entries.push({role: 'user', content: 'hello', timestamp: SENT_AT});
+    editedSession.entries.push({role: 'user', content: 'world', timestamp: SENT_AT});
+    await writer.save(plainSession);
+    await writer.save(editedSession);
+
     const reader = new MongoSessionStore({collection: collectionFor()});
-    const session = (await store.create('s1', 'u1')) as ChatSession;
-    await store.setTitle('s1', 'Surviving Title');
-    session.entries.push({role: 'user', content: 'hello', timestamp: SENT_AT});
-    await store.save(session);
-    expect(((await reader.get('s1')) as ChatSession | undefined)?.title).toBe('Surviving Title');
+    const savedPlain = await reader.get('s1');
+    const savedEdited = await reader.get('s2');
+    expect({
+      localPlainTitle: plainSession.title,
+      s1: {title: savedPlain?.title, entries: savedPlain?.entries},
+      s2: {title: savedEdited?.title, entries: savedEdited?.entries},
+    }).toEqual({
+      localPlainTitle: undefined,
+      s1: {title: 'Surviving Title', entries: [{role: 'user', content: 'hello', timestamp: SENT_AT}]},
+      s2: {title: 'Stored Title', entries: [{role: 'user', content: 'world', timestamp: SENT_AT}]},
+    });
   });
 
   it('is erased together with its conversation by eraseConversation', async () => {
@@ -42,6 +60,30 @@ describe('MongoSessionStore title durability', () => {
     await store.setTitle('s1', 'Wiped Title');
     const removed = await store.eraseAll();
     expect({removed, held: await collectionFor().countDocuments()}).toEqual({removed: 1, held: 0});
+  });
+
+  it('is erased together with its conversation by delete', async () => {
+    const store = new MongoSessionStore({collection: collectionFor()});
+    await store.create('s1', 'u1');
+    await store.setTitle('s1', 'Deleted Title');
+    const deleted = await store.delete('s1');
+    expect({deleted, reread: await store.get('s1'), listed: await store.listFor('u1')}).toEqual({
+      deleted: true,
+      reread: undefined,
+      listed: [],
+    });
+  });
+
+  it('is erased together with its conversation by evict', async () => {
+    const store = new MongoSessionStore({collection: collectionFor()});
+    await store.create('s1', 'u1');
+    await store.setTitle('s1', 'Evicted Title');
+    const evicted = await store.evict('s1');
+    expect({evicted, held: await collectionFor().countDocuments(), reread: await store.get('s1')}).toEqual({
+      evicted: true,
+      held: 0,
+      reread: undefined,
+    });
   });
 
   it('reaches the database even when no cached session is held', async () => {
