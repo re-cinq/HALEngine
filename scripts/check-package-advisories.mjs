@@ -13,8 +13,10 @@
 //
 // An advisory covers a package when one of its vulnerabilities is filed under npm or under no
 // ecosystem, names that package or nothing npm could publish (a URL, a file path), and holds the
-// installed version. A version at or above a fixed release of its own major line is never
-// covered; when the advisory names no fix in that line, neither is one above every fix it names.
+// installed version. A version at or above a fixed release of its own minor line is never
+// covered, and one below it is left to the range, whatever fix another line names. With no fix in
+// that minor line, a version is past the advisory once it has reached every fix of its major line,
+// or every fix named when the major line has none.
 // High and critical fail and lower ratings are listed; so does a range this cannot read, quoted.
 // A question GitHub cannot answer fails, as does a package the lockfile names but npm ci did not
 // install. The rules are kept in step with re-cinq/Otto's packages/ci-checks/src/advisoryRanges.ts.
@@ -249,17 +251,24 @@ function versionOf(release, prerelease) {
 }
 
 function spelled(text) {
-  return text.replace(/≤|=</g, '<=').replace(/≥|=>/g, '>=').replace(/==/g, '=');
+  return text
+    .replace(/≤|=</g, '<=')
+    .replace(/≥|=>/g, '>=')
+    .replace(/==/g, '=')
+    // "1.2.0 through 1.8.7", "0.10.1 until 0.19.2" and "v0.10.0–v1.3.1" with an en dash are spans, as "1.2.0 - 1.8.7" is.
+    .replace(/\s(?:through|until)\s|–/gi, ' - ');
 }
 
-// A fix in the version's own major line settles it; with none in that line, every fix named must be behind it.
+// The fix on the version's own minor line settles it; with none there, every fix of its major line must be behind it, or every fix named when that line has none.
 function fixedReleaseReached(patched, version) {
   const fixes = [...patched.matchAll(/(<=|>=|<|>|=|\^|~)?\s*v?(\d+(?:\.\d+){0,2})(?:-([0-9A-Za-z][0-9A-Za-z.-]*))?/g)]
     .filter(([, written]) => written !== '<' && written !== '<=')
     .map(([, written, release, prerelease]) => ({operator: written === '>' ? '>' : '>=', version: versionOf(release, prerelease ?? '')}));
-  const ownLine = fixes.filter(fixed => fixed.version.release[0] === version.release[0]);
-  if (ownLine.length > 0) return ownLine.some(fixed => satisfies(version, fixed));
-  return fixes.length > 0 && fixes.every(fixed => satisfies(version, fixed));
+  const majorLine = fixes.filter(fixed => fixed.version.release[0] === version.release[0]);
+  const minorLine = majorLine.filter(fixed => fixed.version.release[1] === version.release[1]);
+  if (minorLine.length > 0) return minorLine.some(fixed => satisfies(version, fixed));
+  const behind = majorLine.length > 0 ? majorLine : fixes;
+  return behind.length > 0 && behind.every(fixed => satisfies(version, fixed));
 }
 
 function satisfies(version, {operator, version: bound}) {

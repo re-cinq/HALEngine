@@ -8,6 +8,7 @@ const script = join(process.cwd(), 'scripts', 'check-package-advisories.mjs');
 
 type Case = {range: string | null; fixed: string | null; version: string};
 type Verdict = 'covered' | 'clear' | 'unreadable';
+type Judged = Case & {verdict: Verdict};
 
 const ID = 'ghsa_id';
 const PAGE = 'html_url';
@@ -49,6 +50,12 @@ const HELD = [
   ['>=10.2.0 <10.5.0 || 11.0.x', '11.0.3'],
   ['10.x', '10.4.0'],
   ['1.2.*', '1.2.3'],
+  ['1.2.0 through 1.8.7', '1.2.0'],
+  ['1.2.0 through 1.8.7', '1.8.7'],
+  ['0.10.1 until 0.19.2', '0.10.1'],
+  ['0.10.1 until 0.19.2', '0.19.2'],
+  ['v0.10.0–v1.3.1', '0.10.0'],
+  ['v0.10.0–v1.3.1', '1.3.1'],
 ] as const;
 
 const LEFT_ALONE = [
@@ -70,6 +77,9 @@ const LEFT_ALONE = [
   ['>=10.2.0 <10.5.0 || 11.0.x', '10.5.0'],
   ['10.x', '11.0.0'],
   ['1.2.*', '1.3.0'],
+  ['1.2.0 through 1.8.7', '3.6.7'],
+  ['0.10.1 until 0.19.2', '0.10.0'],
+  ['v0.10.0–v1.3.1', '1.3.2'],
 ] as const;
 
 const FIXES = [
@@ -106,12 +116,46 @@ const SINGLES: Case[] = [
   {range: '*', fixed: null, version: 'latest'},
 ];
 
-const CASES: Case[] = [
+const TABLE_CASES: Case[] = [
   ...HELD.map(([range, version]) => ({range, fixed: null, version})),
   ...LEFT_ALONE.map(([range, version]) => ({range, fixed: null, version})),
   ...FIXES.map(([fixed, version]) => ({range: '*', fixed, version})),
   ...NEXT_OLDER_LINE.map(([version]) => ({range: '>=13.5.1', fixed: '13.5.7', version})),
   ...SINGLES,
+];
+
+const judged = (range: string, fixed: string, verdictsByVersion: Record<string, Verdict>): Judged[] =>
+  Object.entries(verdictsByVersion).map(([version, verdict]) => ({range, fixed, version, verdict}));
+
+const LINES = {
+  argoCd: judged('>= 3.0.0, < 3.4.19 || >= 3.5.0, < 3.5.13 || >= 3.6.0, < 3.6.7', '3.4.19, 3.5.13, 3.6.7', {
+    '3.6.1': 'covered',
+    '3.6.6': 'covered',
+    '3.5.12': 'covered',
+    '3.6.7': 'clear',
+    '3.5.13': 'clear',
+    '3.7.0': 'clear',
+  }),
+  certManager: judged('>= 1.18.0, <= 1.20.2', '1.19.6, 1.20.3', {
+    '1.18.2': 'covered',
+    '1.20.0': 'covered',
+    '1.20.2': 'covered',
+    '1.19.6': 'clear',
+    '1.20.3': 'clear',
+    '1.21.4': 'clear',
+  }),
+  noFixOnMinorLine: judged('>= 1.2.0', '1.2.5, 1.4.2', {'1.3.0': 'covered', '1.5.0': 'clear'}),
+  ownMajorLine: [
+    ...judged('>= 1.0.0', '1.2.5, 2.5.3', {'1.5.0': 'clear'}),
+    ...judged('>= 1.0.0', '1.5.2, 2.6.0', {'2.5.0': 'covered'}),
+  ],
+};
+
+const CASES: Case[] = [
+  ...TABLE_CASES,
+  ...Object.values(LINES)
+    .flat()
+    .map(({range, fixed, version}) => ({range, fixed, version})),
 ];
 
 const keyOf = ({range, fixed, version}: Case): string => JSON.stringify([range, fixed, version]);
@@ -180,6 +224,9 @@ afterAll(() => {
 const verdictOf = (range: string | null, fixed: string | null, version: string): Verdict | undefined =>
   verdicts.get(keyOf({range, fixed, version}));
 
+const misread = (cases: Judged[]): Judged[] =>
+  cases.filter(({range, fixed, version, verdict}) => verdictOf(range, fixed, version) !== verdict);
+
 describe('check-package-advisories on the ranges maintainers write', () => {
   it('reads each range the held table lists as holding its version', () => {
     expect(HELD.filter(([range, version]) => verdictOf(range, null, version) !== 'covered')).toEqual([]);
@@ -201,6 +248,22 @@ describe('check-package-advisories on the ranges maintainers write', () => {
     expect(
       NEXT_OLDER_LINE.filter(([version, verdict]) => verdictOf('>=13.5.1', '13.5.7', version) !== verdict)
     ).toEqual([]);
+  });
+
+  it('reads the Argo CD fixes 3.4.19, 3.5.13 and 3.6.7 line by line, leaving 3.6.1, 3.6.6 and 3.5.12 to the range and 3.6.7, 3.5.13 and 3.7.0 past it', () => {
+    expect(misread(LINES.argoCd)).toEqual([]);
+  });
+
+  it('settles cert-manager ">= 1.18.0, <= 1.20.2" fixed in 1.19.6 and 1.20.3 by the fix on the same minor line, so 1.19.6 is past a range that still holds it', () => {
+    expect(misread(LINES.certManager)).toEqual([]);
+  });
+
+  it('counts a version with no fix on its minor line as past them only once it has reached every fix of its major line, as 1.5.0 has and 1.3.0 has not for 1.2.5 and 1.4.2', () => {
+    expect(misread(LINES.noFixOnMinorLine)).toEqual([]);
+  });
+
+  it('judges a version by its own major line alone, so 1.5.0 is past 1.2.5 whatever 2.5.3 fixes and 2.5.0 is short of 2.6.0 whatever 1.5.2 fixes', () => {
+    expect(misread(LINES.ownMajorLine)).toEqual([]);
   });
 
   it('takes a fix in a newer major line as no fix for an older one', () => {
