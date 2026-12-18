@@ -618,25 +618,55 @@ describe('the conversation list frame', () => {
     });
   });
 
-  it('keeps a title past 120 code points and with internal spacing intact, while cutting the preview beside it', async () => {
+  it('derives no title from entries, and keeps a stored one past 120 code points with spacing intact', async () => {
     const store = new InMemorySessionStore();
-    const session = store.create('s1', 'u1');
-    session.entries.push({
+    const titledSession = store.create('s1', 'u1');
+    titledSession.entries.push({
       role: 'user',
       content: `  ${'q'.repeat(140)}  `,
-      timestamp: new Date(AHEAD).toISOString(),
+      timestamp: new Date(AHEAD + 1000).toISOString(),
     });
     const verbatimTitle = `  ${'A'.repeat(65)}  ${'B'.repeat(65)}  `;
     store.setTitle('s1', verbatimTitle);
+
+    const plainSession = store.create('s2', 'u1');
+    plainSession.entries.push(
+      {
+        role: 'user',
+        content: '  How   do I cancel?  ',
+        timestamp: new Date(AHEAD).toISOString(),
+      },
+      {
+        role: 'assistant',
+        content: 'Open account settings.',
+        timestamp: new Date(AHEAD + 500).toISOString(),
+        isStreaming: false,
+      }
+    );
     const {url} = await startEngineWith({sessionStore: store, history: labelling});
 
     const {reply} = asks(url, {type: 'list_conversations'}, 'conversation_list');
     const rows = (await reply).conversations as SessionSummary[];
     const titled = rows.find(row => row.sessionId === 's1');
+    const plain = rows.find(row => row.sessionId === 's2');
 
-    expect({title: titled?.title, preview: titled?.preview}).toEqual({
-      title: verbatimTitle,
-      preview: 'q'.repeat(120),
+    expect({titled, plain, plainSessionTitle: plainSession.title}).toStrictEqual({
+      titled: {
+        sessionId: 's1',
+        createdAt: titledSession.createdAt,
+        updatedAt: new Date(AHEAD + 1000).toISOString(),
+        entryCount: 1,
+        title: verbatimTitle,
+        preview: 'q'.repeat(120),
+      },
+      plain: {
+        sessionId: 's2',
+        createdAt: plainSession.createdAt,
+        updatedAt: new Date(AHEAD + 500).toISOString(),
+        entryCount: 2,
+        preview: 'How do I cancel?',
+      },
+      plainSessionTitle: undefined,
     });
   });
 });
