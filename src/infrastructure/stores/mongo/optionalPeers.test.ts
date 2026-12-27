@@ -5,16 +5,14 @@ import {fileURLToPath} from 'node:url';
 
 // ts-jest erases a type-only import either way, so only the built package can show what a consumer loads.
 
-const BUILD_MS = 180_000;
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..');
 const run = (command: string, args: string[]) =>
   execFileSync(command, args, {cwd: repoRoot, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']});
 
 describe('a consumer who installed no optional peer', () => {
   beforeAll(() => {
-    if (existsSync(join(repoRoot, 'dist', 'index.js'))) return;
-    run('npm', ['run', 'build']);
-  }, BUILD_MS);
+    expect(existsSync(join(repoRoot, 'dist', 'index.js'))).toBe(true);
+  });
 
   // prettier-ignore
   it('can import the package root and use the in-memory store', () => {
@@ -25,5 +23,5 @@ describe('a consumer who installed no optional peer', () => {
     ]);
 
     expect(probed.trim()).toBe('OK');
-  }, BUILD_MS);
+  });
 });

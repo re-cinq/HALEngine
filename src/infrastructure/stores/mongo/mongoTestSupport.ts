@@ -7,8 +7,6 @@ export {fakeCollection} from './mongoFakeCollection.js';
 
 // A real mongod, started once per suite: no cloud account, no Docker, and no double standing in for a database.
 
-const BINARY_DOWNLOAD_MS = 120_000;
-
 export interface MongoHarness {
   db: Db;
   uri: string;
@@ -39,9 +37,6 @@ export function freshCollection(db: Db): Collection<MongoSessionDocument> {
   return db.collection<MongoSessionDocument>(`sessions_${randomUUID().replace(/-/g, '')}`);
 }
 
-/** The timeout the one-time mongod binary download needs, applied to `beforeAll` alone. */
-export const MONGO_START_MS = BINARY_DOWNLOAD_MS;
-
 /** Runs a mongod for the surrounding suite and hands each test a collection of its own. */
 export function mongoCollection(): () => Collection<MongoSessionDocument> {
   let harness: MongoHarness;
@@ -49,7 +44,7 @@ export function mongoCollection(): () => Collection<MongoSessionDocument> {
 
   beforeAll(async () => {
     harness = await startMongo();
-  }, MONGO_START_MS);
+  });
 
   afterAll(() => harness.stop());
 

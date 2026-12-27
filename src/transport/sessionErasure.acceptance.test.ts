@@ -5,7 +5,6 @@ import {
   freshCollection,
   fakeCollection,
   startMongo,
-  MONGO_START_MS,
   type MongoHarness,
 } from '../infrastructure/stores/mongo/mongoTestSupport.js';
 import {createChatRoutes} from './routes/chats.js';
@@ -34,7 +33,7 @@ describe('conversation erasure', () => {
 
   beforeAll(async () => {
     harness = await startMongo();
-  }, MONGO_START_MS);
+  });
 
   afterAll(async () => {
     await stopEngines();
