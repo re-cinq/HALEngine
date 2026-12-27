@@ -251,4 +251,28 @@ describe('withFallback', () => {
       leaked: false,
     });
   });
+
+  it('sends the full multi-turn conversation verbatim to each vendor tried across the fallback chain', async () => {
+    const conversation: SendMessageParams['messages'] = [
+      {role: 'user', content: 'Where is booking OLT-2026-0001?'},
+      {role: 'assistant', content: 'Checking your itinerary now.'},
+      {role: 'user', content: 'Please confirm the departure gate.'},
+    ];
+    const primary = scripted([], outage('SERVICE_UNAVAILABLE'));
+    const secondary = scripted([], outage('TIMEOUT'));
+    const tertiary = scripted([text('Gate B12'), STOP]);
+
+    await collectChunks(
+      withFallback(primary.provider, [secondary.provider, tertiary.provider]).sendMessage({
+        messages: conversation,
+        systemPrompt: 'Travel desk.',
+      })
+    );
+
+    const receivedMessages = [primary, secondary, tertiary].map(vendor => {
+      const [firstCall] = vendor.params();
+      return firstCall?.messages;
+    });
+    expect(receivedMessages).toEqual([conversation, conversation, conversation]);
+  });
 });
