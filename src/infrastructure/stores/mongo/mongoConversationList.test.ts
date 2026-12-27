@@ -148,7 +148,7 @@ describe('the MongoDB store conversation list', () => {
         options: {
           sort: {updatedAt: -1, _id: -1},
           limit: 7,
-          projection: {_id: 1, createdAt: 1, updatedAt: 1, entryCount: 1},
+          projection: {_id: 1, createdAt: 1, updatedAt: 1, entryCount: 1, title: 1},
         },
       },
     ]);
@@ -162,8 +162,8 @@ describe('the MongoDB store conversation list', () => {
     await store.listFor('u1');
 
     expect(calls.map(call => call.options?.projection)).toEqual([
-      {_id: 1, createdAt: 1, updatedAt: 1, entryCount: 1, entries: {$slice: 1}},
-      {_id: 1, createdAt: 1, updatedAt: 1, entryCount: 1},
+      {_id: 1, createdAt: 1, updatedAt: 1, entryCount: 1, title: 1, entries: {$slice: 1}},
+      {_id: 1, createdAt: 1, updatedAt: 1, entryCount: 1, title: 1},
     ]);
   });
 
@@ -263,7 +263,7 @@ describe('the MongoDB store conversation list', () => {
     const [call] = calls;
 
     expect({projection: call?.options?.projection, labelled: 'preview' in row}).toEqual({
-      projection: {_id: 1, createdAt: 1, updatedAt: 1, entryCount: 1},
+      projection: {_id: 1, createdAt: 1, updatedAt: 1, entryCount: 1, title: 1},
       labelled: false,
     });
   });
@@ -384,5 +384,39 @@ describe('the MongoDB store conversation list', () => {
     const store = new MongoSessionStore({collection: failing});
 
     await expect(store.listFor('u1')).rejects.toThrow('database unreachable');
+  });
+
+  it('returns both the stored title and the opening-question preview when a titled conversation is listed with preview on', async () => {
+    const at = new Date(START);
+    const store = new MongoSessionStore({collection: collectionFor(), now: () => at});
+    const session = await store.create('s1', 'u1');
+    session.entries.push({role: 'user', content: '  How   do I cancel?  ', timestamp: at.toISOString()});
+    await store.save(session);
+    await store.setTitle('s1', 'Cancel subscription');
+
+    expect({
+      labelled: await store.listFor('u1', {preview: true}),
+      plain: await store.listFor('u1'),
+    }).toEqual({
+      labelled: [
+        {
+          sessionId: 's1',
+          createdAt: at,
+          updatedAt: at,
+          entryCount: 1,
+          title: 'Cancel subscription',
+          preview: 'How do I cancel?',
+        },
+      ],
+      plain: [
+        {
+          sessionId: 's1',
+          createdAt: at,
+          updatedAt: at,
+          entryCount: 1,
+          title: 'Cancel subscription',
+        },
+      ],
+    });
   });
 });
