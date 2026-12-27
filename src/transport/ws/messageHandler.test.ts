@@ -979,4 +979,26 @@ describe('the websocket error frame, from the one AIError table', () => {
       defect: ['upsert 0 user "hello"', 'error SERVER_ERROR', 'stream_end'],
     });
   });
+
+  it('sends no entry_upsert after the tool entry when the assistant response is suppressed', async () => {
+    const h = harness([
+      {type: 'tool_use', toolCall: {id: 'c1', name: 'lookup', input: {q: 1}}},
+      {type: 'stop', stopReason: 'tool_use'},
+      SUPPRESS,
+      text('hidden follow-up'),
+      STOP,
+    ]);
+
+    await h.send();
+
+    const toolPosition = h.frames().indexOf('upsert 1 tool ""');
+    const afterTool = h.sent.slice(toolPosition + 1);
+    expect({
+      frames: h.frames(),
+      upsertsAfterTool: afterTool.filter(frame => frame.type === 'entry_upsert'),
+    }).toEqual({
+      frames: ['upsert 0 user "hello"', 'upsert 1 tool ""', 'skip 2', 'stream_end'],
+      upsertsAfterTool: [],
+    });
+  });
 });

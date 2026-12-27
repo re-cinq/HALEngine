@@ -1,23 +1,26 @@
 import {jest} from '@jest/globals';
-import {createMessageHandler} from './messageHandler.js';
-import {recordingSocket} from './recordingSocketTestSupport.js';
-import {connectClient, startEngineWith, stopEngines} from '../wsTestSupport.js';
-import {InMemorySessionStore} from '../../infrastructure/stores/inMemorySessionStore.js';
-import {MongoSessionStore} from '../../infrastructure/stores/mongo/mongoSessionStore.js';
-import {fakeCollection} from '../../infrastructure/stores/mongo/mongoFakeCollection.js';
 import type {MongoSessionDocument} from '../../infrastructure/stores/mongo/mongoSessionDocument.js';
-import {createChatOrchestrator} from '../../orchestration/chatOrchestrator.js';
 import type {ChatOrchestrator, OrchestratorHooks} from '../../orchestration/chatOrchestrator.js';
-import {ToolRegistry} from '../../orchestration/tools/registry.js';
-import {PromptBuilder} from '../../infrastructure/builders/promptBuilder.js';
 import type {AIProvider, Message, MessageChunk} from '../../types/ai.js';
-import {CredentialExpiredError} from '../../types/session.js';
 import type {ChatSession} from '../../types/session.js';
 import type {SessionStore} from '../../types/sessionStore.js';
 import type {OutgoingMessage} from '../../types/messages.js';
-import {setLogger} from '../../shared/logger.js';
 import type {Logger} from '../../shared/logger.js';
-import {keepEveryLine} from '../../shared/logCaptureTestSupport.js';
+
+const previousLogLevel = process.env.LOG_LEVEL;
+// The level is read once, when the logger loads, so it is set before anything first-party is imported.
+process.env.LOG_LEVEL = 'debug';
+const {createMessageHandler} = await import('./messageHandler.js');
+const {recordingSocket} = await import('./recordingSocketTestSupport.js');
+const {connectClient, startEngineWith, stopEngines} = await import('../wsTestSupport.js');
+const {InMemorySessionStore} = await import('../../infrastructure/stores/inMemorySessionStore.js');
+const {MongoSessionStore} = await import('../../infrastructure/stores/mongo/mongoSessionStore.js');
+const {fakeCollection} = await import('../../infrastructure/stores/mongo/mongoFakeCollection.js');
+const {createChatOrchestrator} = await import('../../orchestration/chatOrchestrator.js');
+const {ToolRegistry} = await import('../../orchestration/tools/registry.js');
+const {PromptBuilder} = await import('../../infrastructure/builders/promptBuilder.js');
+const {CredentialExpiredError} = await import('../../types/session.js');
+const {setLogger} = await import('../../shared/logger.js');
 
 const WANTS_TOOLS: MessageChunk = {type: 'stop', stopReason: 'tool_use'};
 const ANSWER: MessageChunk[] = [
@@ -152,6 +155,28 @@ function recordingMongoStore() {
   };
 }
 
+interface CapturedLogLine {
+  level: 'debug' | 'info' | 'warn' | 'error';
+  category: string;
+  message: string;
+  fields?: Record<string, unknown>;
+}
+
+function captureAllLevels(): CapturedLogLine[] {
+  const lines: CapturedLogLine[] = [];
+  const record =
+    (level: CapturedLogLine['level']) =>
+    (category: string, message: string, fields?: Record<string, unknown>): void =>
+      void lines.push({level, category, message, fields});
+  setLogger({
+    debug: record('debug'),
+    info: record('info'),
+    warn: record('warn'),
+    error: record('error'),
+  });
+  return lines;
+}
+
 function mentionsAny(target: unknown, secrets: readonly string[]): boolean {
   const serialized = JSON.stringify(target);
   return secrets.some(secret => serialized.includes(secret));
@@ -168,6 +193,14 @@ describe('resolveAuthHeaders hook acceptance', () => {
   afterEach(async () => {
     await stopEngines();
     setLogger();
+  });
+
+  afterAll(() => {
+    if (previousLogLevel === undefined) {
+      delete process.env.LOG_LEVEL;
+      return;
+    }
+    process.env.LOG_LEVEL = previousLogLevel;
   });
 
   it('A two-round tool conversation whose hook returns different headers per round reaches the tool with the round-0 value in round 0 and the round-1 value in round 1', async () => {
@@ -219,7 +252,7 @@ describe('resolveAuthHeaders hook acceptance', () => {
 
   it("A hook throwing CredentialExpiredError('<message>') produces, in order: {type: 'error', code: 'CREDENTIAL_EXPIRED', message: '<that message>'} then {type: 'stream_end'}, over a real connection", async () => {
     const secret = 'secret-round-0-9f4a';
-    const lines = keepEveryLine();
+    const lines = captureAllLevels();
     let round = 0;
     const resolveAuthHeaders = jest.fn(async () => {
       round++;
@@ -239,6 +272,7 @@ describe('resolveAuthHeaders hook acceptance', () => {
     expect({
       lastTwo: frames.slice(-2),
       linesLogged: lines.length > 0,
+      debugLogged: lines.some(line => line.level === 'debug'),
       secretInLogs: JSON.stringify(lines).includes(secret),
       secretInFrames: JSON.stringify(frames).includes(secret),
     }).toEqual({
@@ -247,6 +281,7 @@ describe('resolveAuthHeaders hook acceptance', () => {
         {type: 'stream_end'},
       ],
       linesLogged: true,
+      debugLogged: true,
       secretInLogs: false,
       secretInFrames: false,
     });
@@ -258,11 +293,8 @@ describe('resolveAuthHeaders hook acceptance', () => {
       throw errorInstance;
     });
     let capturedError: Error | undefined;
-    let framesAtOnError: number = -1;
-    const onError = jest.fn(async (_session: ChatSession, error: Error) => {
-      capturedError = error;
-    });
-
+    let framesAtOnError = -1;
+    const onError = jest.fn<NonNullable<OrchestratorHooks['onError']>>();
     const e2 = setupEngine([[makeCall('l1', 'lookup'), WANTS_TOOLS]], {resolveAuthHeaders, onError});
     onError.mockImplementation(async (_session: ChatSession, error: Error) => {
       capturedError = error;
@@ -273,10 +305,16 @@ describe('resolveAuthHeaders hook acceptance', () => {
 
     const finalFramesCount = e2.frames.length;
     const {calls: oc} = onError.mock;
-    expect({calls: oc.length, err: capturedError, f: framesAtOnError}).toEqual({
+    expect({
+      calls: oc.length,
+      sameInstance: Object.is(capturedError, errorInstance),
+      framesBeforeError: framesAtOnError,
+      framesAfterHook: kinds(e2.frames.slice(framesAtOnError)),
+    }).toEqual({
       calls: 1,
-      err: errorInstance,
-      f: finalFramesCount - 2,
+      sameInstance: true,
+      framesBeforeError: finalFramesCount - 2,
+      framesAfterHook: ['error CREDENTIAL_EXPIRED', 'stream_end'],
     });
   });
 
@@ -346,7 +384,7 @@ describe('resolveAuthHeaders hook acceptance', () => {
       store
     );
     const liveCapture: {sessionId: string; session?: ChatSession} = {sessionId: ''};
-    const lines = keepEveryLine();
+    const lines = captureAllLevels();
     const frames = await realTurn(e.orchestrator, store, async sessionId => {
       liveCapture.sessionId = sessionId;
       liveCapture.session = structuredClone(await store.get(sessionId));
@@ -366,6 +404,7 @@ describe('resolveAuthHeaders hook acceptance', () => {
       secretInSession: mentionsAny([savedSessions, liveCapture.session], roundSecrets),
       secretInStore: mentionsAny([writes, reloadedSession], roundSecrets),
       linesLogged: lines.length > 0,
+      debugLogged: lines.some(line => line.level === 'debug'),
       secretInLogs: mentionsAny(lines, roundSecrets),
       secretInFrames: mentionsAny(frames, roundSecrets),
     }).toEqual({
@@ -383,6 +422,7 @@ describe('resolveAuthHeaders hook acceptance', () => {
       secretInSession: false,
       secretInStore: false,
       linesLogged: true,
+      debugLogged: true,
       secretInLogs: false,
       secretInFrames: false,
     });
