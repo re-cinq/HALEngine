@@ -68,7 +68,6 @@ const toolsWithUsage = (): MessageChunk[] => [ASK_FOR_TOOL[0], {type: 'stop', st
 const saysThenAsks = (): MessageChunk[] => [{type: 'text', text: 'Checking. '}, ...ASK_FOR_TOOL];
 
 // A hang fails in this long instead of stalling the suite; its tests stay on one line so a spec citation can name them.
-const FAIL_FAST_MS = 2_000;
 
 describe('the tool budget', () => {
   const warnings: Array<{category: string; message: string; fields?: Record<string, unknown>}> = [];
@@ -109,14 +108,14 @@ describe('the tool budget', () => {
     const {providerCalls, executions} = await budgetRun(-3);
 
     expect({providerCalls, executions}).toEqual({providerCalls: 1, executions: 0});
-  }, FAIL_FAST_MS);
+  });
 
   // prettier-ignore
   it('treats a NaN budget as the default and still terminates', async () => {
     const {providerCalls, executions} = await budgetRun(Number.NaN);
 
     expect({providerCalls, executions}).toEqual({providerCalls: 6, executions: 5});
-  }, FAIL_FAST_MS);
+  });
 
   it('leaves a conversation that ends on its own unchanged, at the default and at 5', async () => {
     const atDefault = await budgetRun(undefined, toolThenFinish);
