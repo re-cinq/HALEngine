@@ -9,9 +9,9 @@ The WebSocket `close` handler called `sessionStore.delete(sessionId)` unconditio
 
 ## What a close now does
 
-- A conversation survives its socket: after a full turn and a clean close, the store still holds the session and its entries are intact ([validated by: survives the close with its entries intact @825e15ef](../../src/transport/sessionSurvivesClose.test.ts#L29)).
-- `onDisconnect` is the consumer's seam and fires while the store still holds the session, so a consumer that wants the old behaviour writes `onDisconnect: sessionId => store.delete(sessionId)` — that one line is the whole migration ([validated by: is called with the session id while the store still holds the session @a02bf781](../../src/transport/ws/connectionHandler.test.ts#L163), [validated by: reaches an onDisconnect that can still read the session it names @be31cbd0](../../src/transport/sessionSurvivesClose.test.ts#L41)).
-- **GDPR data minimisation, Art. 5(1)(c).** The credentials the socket carried are cleared from the session on close. They were issued for a request that is over, and without this they would sit in memory for as long as the conversation does; the entries, which are what the consumer keeps, are untouched ([validated by: survives the close with its entries intact @825e15ef](../../src/transport/sessionSurvivesClose.test.ts#L29)).
+- A conversation survives its socket: after a full turn and a clean close, the store still holds the session and its entries are intact ([validated by: survives the close with its entries intact @825e15ef](../../src/transport/sessionSurvivesClose.test.ts#L28)).
+- `onDisconnect` is the consumer's seam and fires while the store still holds the session, so a consumer that wants the old behaviour writes `onDisconnect: sessionId => store.delete(sessionId)` — that one line is the whole migration ([validated by: is called with the session id while the store still holds the session @a02bf781](../../src/transport/ws/connectionHandler.test.ts#L163), [validated by: reaches an onDisconnect that can still read the session it names @be31cbd0](../../src/transport/sessionSurvivesClose.test.ts#L40)).
+- **GDPR data minimisation, Art. 5(1)(c).** The credentials the socket carried are cleared from the session on close. They were issued for a request that is over, and without this they would sit in memory for as long as the conversation does; the entries, which are what the consumer keeps, are untouched ([validated by: survives the close with its entries intact @825e15ef](../../src/transport/sessionSurvivesClose.test.ts#L28)).
 
 ## Evicting what nobody received
 
@@ -29,7 +29,7 @@ The WebSocket `close` handler called `sessionStore.delete(sessionId)` unconditio
 - The sweep stops at the first live session, so a thousand live sessions with one expired at the head cost two iterations rather than a thousand ([validated by: stops the sweep at the first live session rather than scanning all 1,000 @b05ccdef](../../src/infrastructure/stores/sessionAgeBound.test.ts#L45)).
 - A session stamped with an unusable clock reading never ages out, rather than expiring immediately ([validated by: never expires a session whose creation time was not a finite number @22cf22e6](../../src/infrastructure/stores/sessionAgeBound.test.ts#L57)).
 - **NIS-2 availability.** With no sockets open, the store returns to zero once every session has passed `maxAgeMs`, so the removed `delete` is not quietly replaced by unbounded growth ([validated by: returns to zero once every session has passed maxAgeMs @8393c3cd](../../src/infrastructure/stores/sessionAgeBound.test.ts#L68)).
-- Eviction removes the index entry, not a live connection's held reference: a socket open past `maxAgeMs` keeps streaming normally, and only a later lookup of that id starts fresh ([validated by: keeps streaming on a socket held open past maxAgeMs, whose id has left the index @89422deb](../../src/transport/sessionSurvivesClose.test.ts#L51)).
+- Eviction removes the index entry, not a live connection's held reference: a socket open past `maxAgeMs` keeps streaming normally, and only a later lookup of that id starts fresh ([validated by: keeps streaming on a socket held open past maxAgeMs, whose id has left the index @89422deb](../../src/transport/sessionSurvivesClose.test.ts#L50)).
 
 ## Why it works this way
 

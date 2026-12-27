@@ -5,7 +5,6 @@ import type {ChatSession} from '../types/session.js';
 
 // The engine's own spec promises sessions persist across disconnections; the transport used to erase them on close.
 
-const FAIL_FAST_MS = 5_000;
 const settle = (ms = 50) => new Promise<void>(resolve => setTimeout(resolve, ms));
 
 const turnThenClose = async (store: InMemorySessionStore, onDisconnect?: (sessionId: string) => void) => {
@@ -35,7 +34,7 @@ describe('a conversation whose socket closes', () => {
       held: 1,
       entries: ['user', 'assistant'],
     });
-  }, FAIL_FAST_MS);
+  });
 
   // prettier-ignore
   it('reaches an onDisconnect that can still read the session it names', async () => {
@@ -45,7 +44,7 @@ describe('a conversation whose socket closes', () => {
     await turnThenClose(store, sessionId => void seen.push((store.get(sessionId) as ChatSession | undefined)?.sessionId));
 
     expect(seen).toEqual([expect.any(String)]);
-  }, FAIL_FAST_MS);
+  });
 
   // prettier-ignore
   it('keeps streaming on a socket held open past maxAgeMs, whose id has left the index', async () => {
@@ -64,5 +63,5 @@ describe('a conversation whose socket closes', () => {
       answered: true,
       indexed: undefined,
     });
-  }, FAIL_FAST_MS);
+  });
 });

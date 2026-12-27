@@ -1,6 +1,6 @@
 import {MongoClient} from 'mongodb';
 import {MongoSessionStore, createMongoSessionStore} from './mongoSessionStore.js';
-import {MONGO_START_MS, startMongo} from './mongoTestSupport.js';
+import {startMongo} from './mongoTestSupport.js';
 import type {MongoHarness} from './mongoTestSupport.js';
 import type {ChatSession} from '../../../types/session.js';
 
@@ -11,7 +11,7 @@ describe('how the store reaches MongoDB', () => {
 
   beforeAll(async () => {
     harness = await startMongo();
-  }, MONGO_START_MS);
+  });
 
   afterAll(() => harness.stop());
 
