@@ -1,9 +1,9 @@
 # Tool Budget
 
-| Field  | Value                                                            |
-| ------ | ---------------------------------------------------------------- |
+| Field  | Value                |
+| ------ | -------------------- |
 | Issue  | re-cinq/HALEngine#56, re-cinq/HALEngine#57, re-cinq/HALEngine#50 |
-| Status | Implemented                                                      |
+| Status | Implemented          |
 
 The tool loop used to run `round <= maxToolRounds`, which is six iterations at the default of five, and the sixth executed tools whose results no provider call would ever read: the results were pushed onto `messages`, the loop ended, and the generator returned. Real data was fetched and paid for, and the model never saw it. `maxToolRounds` is now a gate immediately before tool execution rather than the loop's own condition, so every executed round is read by a following provider call.
 
