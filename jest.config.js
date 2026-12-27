@@ -1,6 +1,8 @@
 /** @type {import('ts-jest').JestConfigWithTsJest} */
 export default {
   testEnvironment: 'node',
+  // Fetches the mongod binary and builds the package once, where no test or hook limit counts.
+  globalSetup: '<rootDir>/scripts/jest-global-setup.mjs',
   roots: ['<rootDir>/src', '<rootDir>/scripts'],
   testMatch: ['**/*.test.ts'],
   // Fixture suites are inputs to the gate tests, not tests; one of them is deliberately skipped.

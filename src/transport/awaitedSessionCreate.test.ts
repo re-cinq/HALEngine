@@ -7,7 +7,6 @@ import type {SessionStore} from '../types/sessionStore.js';
 
 const CREATE_MS = 50;
 // A hang fails in this long instead of stalling the suite; its tests stay on one line so a spec citation can name them.
-const FAIL_FAST_MS = 5_000;
 const wait = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));
 
 // Wraps the real store so only the timing of `create` differs from the shipped one.
@@ -37,7 +36,7 @@ describe('awaiting a slow session store', () => {
     const seen = await finished;
 
     expect(seen[0]).toBe('connected');
-  }, FAIL_FAST_MS);
+  });
 
   it('leaves no session behind when the socket closes during create', async () => {
     const store = slowStore(CREATE_MS);
@@ -66,5 +65,5 @@ describe('awaiting a slow session store', () => {
     process.off('unhandledRejection', record);
 
     expect({seen, unhandled: unhandled.length}).toEqual({seen: ['error'], unhandled: 0});
-  }, FAIL_FAST_MS);
+  });
 });

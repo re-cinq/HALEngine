@@ -137,6 +137,7 @@ export default tseslint.config(
       're-lint/max-expects': 'error',
       're-lint/no-nondeterministic-tests': 'error',
       're-lint/test-imports-its-subject': 'error',
+      're-lint/no-test-timeout-override': 'error',
     },
   },
   // Every markdown link to a repo file must land. A rename sweep rewrites a
